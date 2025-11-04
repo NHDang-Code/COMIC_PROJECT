@@ -31,11 +31,11 @@
             {
                 <tr>
                     <td>@stt</td>
-                    <td class="max-text">@item.GenreName</td>
-                    <td class="max-text">@item.Slug</td>
+                    <td >@item.GenreName</td>
+                    <td >@item.Slug</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.GenreId" class="btn btn-edit">Sửa</a>
-                        <a asp-action="Delete" asp-route-id="@item.GenreId" class="btn btn-delete">Xóa</a>
+                        <a asp-action="Edit" asp-route-id="@item.GenreId" class="btn btn-edit"><span class="material-icons-sharp">edit</span></a>
+                        <a asp-action="Delete" asp-route-id="@item.GenreId" class="btn btn-delete"><span class="material-icons-sharp">delete_forever</span></a>
                     </td>
                 </tr>
                 stt++;
@@ -48,14 +48,21 @@
 <div class="d-flex justify-content-center mt-2">
     <nav aria-label="Page navigation">
         <ul class="pagination">
-
-            @for (int i = Model.Pagination.StartPage; i <= Model.Pagination.EndPage; i++)
+            @foreach (var item in Model.Pagination.PagesToDisplay)
             {
-                <li class="page-item @(i == Model.Pagination.CurrentPage ? "active" : "")">
-                    <a class="page-link" href="@Url.Action("Index", new { search = Model.SearchTerm, page = i })">@i</a>
-                </li>
+                if (item is int pageNumber)
+                {
+                    <li class="page-item @(pageNumber == Model.Pagination.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { search = Model.SearchTerm, page = pageNumber })">@pageNumber</a>
+                    </li>
+                }
+                else if (item is string && item == "...")
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+                }
             }
         </ul>
     </nav>
 </div>
-

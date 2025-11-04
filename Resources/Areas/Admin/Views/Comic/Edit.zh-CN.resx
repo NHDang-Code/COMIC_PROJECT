@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="EditComic" xml:space="preserve">
+        <value>編輯漫畫</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>漫畫名稱</value>
+	</data>
+	<data name="Slug" xml:space="preserve">
+		<value>Slug</value>
+	</data>
+	<data name="ComicAuthor" xml:space="preserve">
+		<value>作者</value>
+	</data>
+	<data name="Views" xml:space="preserve">
+		<value>瀏覽次數</value>
+	</data>
+	<data name="ComicDescription" xml:space="preserve">
+		<value>簡介</value>
+	</data>
+	<data name="ComicImage" xml:space="preserve">
+		<value>漫畫圖片</value>
+	</data>
+	<data name="Genre" xml:space="preserve">
+        <value>類型</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>翻譯組</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>國家</value>
+    </data>
+	<data name="Edit" xml:space="preserve">
+        <value>更新</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>返回</value>
+    </data>
+</root>

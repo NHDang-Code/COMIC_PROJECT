@@ -1,0 +1,83 @@
+﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.ViewModels.PendingPaymentsViewModel
+
+@{
+    ViewData["Title"] = "Danh sách nạp tiền chờ duyệt";
+}
+
+@{
+    int stt = 1;
+}
+
+<div class="table-container">
+    <div class="header-table">
+        <h1>Danh sách nạp tiền chờ duyệt</h1>
+        <div class="search-bar">
+            <form method="get">
+                <input type="text" name="search" value="@Model.SearchTerm" placeholder="Tìm kiếm ...">
+                <button type="submit" class="btn"><span class="material-icons-sharp">search</span></button>
+            </form>
+        </div>
+        
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên Người Nạp</th>
+                <th>Tổng Tiền</th>
+                <th>Nội Dung</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var payment in Model.MomoPays)
+            {
+                <tr>
+                    <td>@stt</td>
+                    <td>@payment.User.UserName</td>
+                    <td>@payment.AmountMomo.ToString("0,#") VNĐ</td>
+                    <td>@payment.TransferContent</td>
+                    <td>
+                        @if (!payment.IsApproved)
+                        {
+                            <form asp-action="ApprovePayment" method="post" onsubmit="return confirm('Bạn chắc chắn muốn duyệt thanh toán này?');">
+                                <input type="hidden" name="paymentId" value="@payment.MomoId" />
+                                <button type="submit" class="btn btn-success">Duyệt</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span>Đã duyệt</span>
+                        }
+                    </td>
+                </tr>
+                stt++;
+            }
+
+        </tbody>
+    </table>
+</div>
+
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        @foreach (var p in Model.Paginate.PagesToDisplay)
+        {
+            if (p is int pageNum)
+            {
+                <li class="page-item @(pageNum == Model.Paginate.CurrentPage ? "active" : "")" style="z-index:1">
+                    <a class="page-link" asp-action="Pending" asp-route-page="@pageNum" asp-route-search="@Model.SearchTerm">@pageNum</a>
+                </li>
+            }
+            else if (p is string dot && dot == "...")
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            }
+        }
+    </ul>
+</nav>
+
+

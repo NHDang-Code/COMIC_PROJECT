@@ -28,6 +28,7 @@
                 <th>@Localizer["Coin"]</th>
                 <th>@Localizer["Points"]</th>
                 <th>@Localizer["Role"]</th>
+                <th>@Localizer["Status"]</th>
                 <th>@Localizer["Action"]</th>
             </tr>
         </thead>
@@ -36,13 +37,19 @@
             {
                 <tr>
                     <td>@stt</td>
-                    <td class="max-text">@item.UserName</td>
-                    <td class="max-text">@item.Coin.ToString("#,0")</td>
-                    <td class="max-text">@item.Points.ToString("#,0")</td>
+                    <td>@item.UserName</td>
+                    <td>@item.Coin.ToString("#,0")</td>
+                    <td>@item.Points.ToString("#,0")</td>
                     <td>@(item.Role != null ? item.Role.RoleName : "Không có")</td>
                     <td>
-                        <a href="@Url.Action("Edit", "User", new { id = item.UserId, area = "Admin" })" class="btn btn-edit">@Localizer["Edit"]</a>
-                        <a href="@Url.Action("Delete", "User", new { id = item.UserId, area = "Admin" })" class="btn btn-delete">@Localizer["Delete"]</a>
+                        @(item.IsLocked && item.LockoutEndTime.HasValue && item.LockoutEndTime.Value > DateTime.Now
+                            ? Localizer["Locked"]
+                            : Localizer["Active"])
+                    </td>
+
+                    <td>
+                        <a href="@Url.Action("Edit", "User", new { id = item.UserId, area = "Admin" })" class="btn btn-edit"><span class="material-icons-sharp">edit</span></a>
+                        <a href="@Url.Action("Delete", "User", new { id = item.UserId, area = "Admin" })" class="btn btn-delete"><span class="material-icons-sharp">delete_forever</span></a>
                     </td>
                    
                 </tr>
@@ -55,16 +62,27 @@
 </div>
 <nav class="mt-4">
     <ul class="pagination justify-content-center">
-       
-        @for (int i = 1; i <= Model.TotalPages; i++)
+        @foreach (var item in Model.Pagination.PagesToDisplay)
         {
-            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
-                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-searchQuery="@Model.SearchQuery">@i</a>
-            </li>
+            if (item is int pageNum)
+            {
+                <li class="page-item @(pageNum == Model.Pagination.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@pageNum"
+                       asp-route-searchQuery="@Model.SearchQuery">@pageNum</a>
+                </li>
+            }
+            else if (item is string && item == "...")
+            {
+                <li class="page-item disabled">
+                    <span class="page-link">…</span>
+                </li>
+            }
         }
-
     </ul>
 </nav>
+
 
 
 @section Scripts {

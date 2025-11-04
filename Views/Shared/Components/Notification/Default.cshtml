@@ -1,0 +1,71 @@
+﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.ViewModels.NotificationViewModel
+
+<div class="notification-bell">
+
+    <span class="material-icons-sharp notification-icon">notifications</span>
+
+    @if (Model.UnreadCount > 0)
+    {
+        <span class="notification-count">@Model.UnreadCount</span>
+    }
+
+    <div class="notification-dropdown" id="notificationDropdown" style="display: none;">
+        @if (Model.Notifications.Any())
+        {
+            <ul>
+                @foreach (var notify in Model.Notifications)
+                {
+                    <li class="notification-item @(notify.IsRead ? "" : "unread")">
+                        <a href="@notify.Link" onclick="markAsRead(@notify.NotificationId)">
+                            <strong>@notify.Title</strong><br />
+                            <span>@notify.Content</span><br />
+                            <small>@notify.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <div class="notification-empty">Không có thông báo mới</div>
+        }
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const notificationIcon = document.querySelector(".notification-icon");
+        const notificationDropdown = document.getElementById("notificationDropdown");
+
+        if (notificationIcon && notificationDropdown) {
+            notificationIcon.addEventListener("click", (e) => {
+                e.stopPropagation();
+                notificationDropdown.style.display =
+                    notificationDropdown.style.display === "block" ? "none" : "block";
+            });
+        }
+
+        window.markAsRead = function (notificationId) {
+            fetch(`/Notification/MarkAsRead/${notificationId}`, {
+                method: 'POST'
+            }).then(() => {
+                const badge = document.querySelector('.notification-count');
+                if (badge) badge.remove();
+            });
+        };
+
+        document.addEventListener("click", (e) => {
+            if (
+                notificationDropdown &&
+                notificationIcon &&
+                !notificationDropdown.contains(e.target) &&
+                !notificationIcon.contains(e.target)
+            ) {
+                notificationDropdown.style.display = "none";
+            }
+        });
+    });
+
+
+</script>

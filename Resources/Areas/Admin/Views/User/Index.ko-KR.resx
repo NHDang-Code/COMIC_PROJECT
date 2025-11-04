@@ -24,6 +24,15 @@
 	<data name="Search" xml:space="preserve">
         <value>찾다</value>
     </data>
+	<data name="Status" xml:space="preserve">
+        <value>상태</value>
+    </data>
+	<data name="Locked" xml:space="preserve">
+        <value>잠김</value>
+    </data>
+	<data name="Active" xml:space="preserve">
+        <value>정상</value>
+    </data>
 	<data name="AddNew" xml:space="preserve">
         <value>새로 추가</value>
     </data>

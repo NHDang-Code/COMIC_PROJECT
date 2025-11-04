@@ -24,6 +24,15 @@
 	<data name="Search" xml:space="preserve">
         <value>Tìm Kiếm</value>
     </data>
+	<data name="Status" xml:space="preserve">
+        <value>Trạng Thái</value>
+    </data>
+	<data name="Locked" xml:space="preserve">
+        <value>Đã bị Khóa</value>
+    </data>
+	<data name="Active" xml:space="preserve">
+        <value>Bình Thường</value>
+    </data>
 	<data name="AddNew" xml:space="preserve">
         <value>Thêm mới</value>
     </data>

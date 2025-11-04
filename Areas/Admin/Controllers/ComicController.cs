@@ -60,16 +60,13 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
         {
             // Tải danh sách thể loại từ cơ sở dữ liệu
             var genres = await _context.Genres.ToListAsync();
-
             var comicModel = new ComicModel
             {
                 AvailableGenres = genres // Truyền danh sách thể loại vào view
             };
 
             ViewBag.TeamId = new SelectList(_context.TranslationTeams, "TeamId", "TeamName");
-
             ViewBag.NationId = new SelectList(_context.Nations, "NationId", "NationName");
-
             return View(comicModel);
         }
 
@@ -82,12 +79,10 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 // Kiểm tra trùng lặp ComicName
                 var existingComic = await _context.Comics
                     .FirstOrDefaultAsync(p => p.ComicName == comics.ComicName && p.ComicId != comics.ComicId);
-
                 if (existingComic != null)
                 {
                     ModelState.AddModelError("ComicName", "Truyện này đã tồn tại.");
                 }
-
                 if (!ModelState.IsValid)
                 {
                     return View(comics);
@@ -113,40 +108,28 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                         comics.ComicImage = "media/comic_image/" + comicImageFileName;
                     }
                 }
-
-                // Gán giá trị mặc định cho Views
                 comics.Views = 0;
-
                 comics.CreatedDate = DateTime.Now;
-
                 comics.Slug = ComicSlug(comics.ComicName);
-                // Lưu truyện vào cơ sở dữ liệu
                 _context.Add(comics);
                 await _context.SaveChangesAsync();
-
-                // Lưu thông tin thể loại cho truyện
                 if (comics.SelectedGenreIds != null && comics.SelectedGenreIds.Any())
                 {
-                    // Lặp qua danh sách GenreId đã chọn và thêm vào ComicGenreModel
                     foreach (var genreId in comics.SelectedGenreIds)
                     {
                         var comicGenre = new ComicGenreModel
                         {
-                            ComicId = comics.ComicId,  // ComicId từ đối tượng comic
-                            GenreId = genreId          // GenreId từ danh sách được chọn
+                            ComicId = comics.ComicId, 
+                            GenreId = genreId          
                         };
 
-                        _context.ComicGenres.Add(comicGenre);  // Thêm comicGenre vào bảng ComicGenres
+                        _context.ComicGenres.Add(comicGenre);
                     }
-
-                    // Lưu tất cả thay đổi vào cơ sở dữ liệu
                     await _context.SaveChangesAsync();
                 }
-
                 TempData["success"] = "Thêm truyện thành công";
                 return RedirectToAction(nameof(Index));
             }
-
             return View(comics);
         }
 
@@ -178,17 +161,10 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             {
                 return NotFound();
             }
-
-            // Lấy danh sách thể loại
             ViewBag.AvailableGenres = await _context.Genres.ToListAsync();
-
-            // Lấy danh sách thể loại của truyện để check vào checkbox
             ViewBag.SelectedGenreIds = existingComic.ComicGenres.Select(g => g.GenreId).ToList();
-
             ViewBag.TeamId = new SelectList(_context.TranslationTeams, "TeamId", "TeamName", existingComic.TeamId);
-
             ViewBag.NationId = new SelectList(_context.Nations, "NationId", "NationName", existingComic.NationId);
-
             return View(existingComic);
         }
 
@@ -200,37 +176,30 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             {
                 return NotFound();
             }
-
             if (ModelState.IsValid)
             {
                 try
                 {
-                    // Lấy dữ liệu cũ từ database
                     var existingComic = await _context.Comics
-                                               .Include(c => c.ComicGenres) // Bao gồm ComicGenres để cập nhật thể loại
+                                               .Include(c => c.ComicGenres)
                                                .FirstOrDefaultAsync(c => c.ComicId == id);
-
                     if (existingComic == null)
                     {
                         return NotFound();
                     }
-
                     // Xử lý ảnh ComicImage
                     var files = HttpContext.Request.Form.Files;
                     var comicImageFile = files.FirstOrDefault(f => f.Name == "ComicImage");
-
                     if (comicImageFile != null && comicImageFile.Length > 0)
                     {
                         var comicImageFileName = comicImageFile.FileName;
                         var comicImagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "media", "comic_image", comicImageFileName);
-
                         // Kiểm tra nếu ảnh đã tồn tại
                         if (System.IO.File.Exists(comicImagePath))
                         {
                             ModelState.AddModelError("ComicImage", "Hình ảnh truyện đã tồn tại trên hệ thống.");
                             return View(comics);
                         }
-
                         // Lưu ảnh mới
                         using (var stream = new FileStream(comicImagePath, FileMode.Create))
                         {
@@ -240,15 +209,10 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                     }
                     else
                     {
-                        comics.ComicImage = existingComic.ComicImage; // Giữ nguyên nếu không thay đổi
+                        comics.ComicImage = existingComic.ComicImage;
                     }
-
-                    // Giữ nguyên ngày tạo
                     comics.CreatedDate = existingComic.CreatedDate;
-
-
                     comics.Slug = ComicSlug(comics.ComicName);
-                    // Cập nhật thể loại
                     _context.ComicGenres.RemoveRange(existingComic.ComicGenres);
                     if (comics.SelectedGenreIds != null && comics.SelectedGenreIds.Any())
                     {
@@ -262,8 +226,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                             _context.ComicGenres.Add(comicGenre);
                         }
                     }
-
-                    // Cập nhật thông tin truyện
                     existingComic.Slug = comics.Slug;
                     existingComic.ComicName = comics.ComicName;
                     existingComic.ComicAuthor = comics.ComicAuthor;
@@ -272,7 +234,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                     existingComic.Status = comics.Status;
                     existingComic.ComicImage = comics.ComicImage;
                     existingComic.TeamId = comics.TeamId;
-
                     existingComic.NationId = comics.NationId;
                     _context.Update(existingComic);
                     await _context.SaveChangesAsync();
@@ -292,7 +253,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 TempData["success"] = "Cập nhật truyện thành công";
                 return RedirectToAction(nameof(Index));
             }
-
             // Nếu ModelState không hợp lệ, gán lại các ViewBag để View hiển thị đầy đủ
             ViewBag.AvailableGenres = await _context.Genres.ToListAsync();
             ViewBag.SelectedGenreIds = comics.SelectedGenreIds ?? new List<int>();
@@ -302,8 +262,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
 
         }
 
-
-        // Kiểm tra sự tồn tại của truyện
         private bool ComicExists(int id)
         {
             return _context.Comics.Any(e => e.ComicId == id);
@@ -338,14 +296,11 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
 
                     if (System.IO.File.Exists(comicImagePath))
                     {
-                        System.IO.File.Delete(comicImagePath); // Xóa ComicImage khỏi thư mục
+                        System.IO.File.Delete(comicImagePath);
                     }
                 }
-
-                // Xóa truyện trong cơ sở dữ liệu
                 _context.Comics.Remove(comic);
                 await _context.SaveChangesAsync();
-
                 TempData["success"] = "Xóa truyện thành công";
             }
             else

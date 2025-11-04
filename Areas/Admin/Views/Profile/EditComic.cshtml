@@ -26,6 +26,12 @@
             <span asp-validation-for="ComicAuthor" class="text-danger"></span>
         </div>
 
+        <div class="form-group">
+            <label asp-for="Views" for="comic-name">@Localizer["Views"]</label>
+            <input asp-for="Views" type="number" id="comic-author" placeholder="Nhập số views...">
+            <span asp-validation-for="Views" class="text-danger"></span>
+        </div>
+
         <div class="mb-3">
             <label asp-for="ComicDescription" class="form-label fw-bold">@Localizer["ComicDescription"]</label>
             <textarea asp-for="ComicDescription" class="form-control" rows="4" placeholder="Nhập giới thiệu..."></textarea>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="FrameManagement" xml:space="preserve">
+        <value>Quản Lý Khung</value> 
+    </data>
+	<data name="ID" xml:space="preserve">
+        <value>ID</value>
+    </data>
+	<data name="Image" xml:space="preserve">
+        <value>Ảnh</value>
+    </data>
+	<data name="FrameName" xml:space="preserve">
+        <value>Tên khung</value>
+    </data>
+	<data name="Buy" xml:space="preserve">
+        <value>Giá bán</value>
+    </data>
+	<data name="Free" xml:space="preserve">
+        <value>Miễn phí</value>
+    </data>
+	<data name="Action" xml:space="preserve">
+        <value>Hành động</value>
+    </data>
+	<data name="Search" xml:space="preserve">
+        <value>Tìm Kiếm</value>
+    </data>
+	
+	<data name="AddNew" xml:space="preserve">
+        <value>Thêm mới</value>
+    </data>
+</root>

@@ -36,6 +36,9 @@
 	<data name="SettingsLanguage" xml:space="preserve">
       <value>Cài Đặt Ngôn Ngữ</value>
   </data>
+	<data name="CheckPayMet" xml:space="preserve">
+      <value>Quản Lý Nạp Tiền</value>
+  </data>
 	<data name="Logout" xml:space="preserve">
       <value>Đăng Xuất</value>
   </data>

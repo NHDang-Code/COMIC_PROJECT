@@ -1,63 +1,243 @@
 ﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.Models.TranslationTeamModel
+<a href="@Url.Action("Index", "TranslationTeam")" class="btn btn-icon mt-2">
+    <span class="material-icons-sharp">
+        keyboard_backspace
+    </span>
+</a>
+<div class="translationteam-container" style="margin-top: 1rem; margin: 0 auto; max-width: 900px">
+    <div class="translationteam-card" style="background: var(--color-white); border-radius: 10px; overflow: hidden; font-family: sans-serif;">
+        <div style="position: relative; height: 300px; border-bottom: 1px solid var(--color-dark);">
+            <img src="~/media/cover_image/anhbiadep.jpg" alt="Cover"
+                 style="width: 100%; height: 100%; object-fit: cover;">
 
-
-<div class="table-container">
-    <div class="header-table mb-3">
-        <h1><strong>Nhóm dịch:</strong> @Model.TeamName</h1>
-    </div>
-    <div class="card mb-4">
-        <div class="card-body" style="background: var(--color-background)">
-            <div class="row align-items-start">
-                <!-- Cột bên trái: Ảnh nhóm -->
-                <div class="col-md-3 text-center mb-3 mb-md-0">
-                    <img src="~/@Model.TeamAvatar" alt="Ảnh nhóm dịch" class="img-fluid rounded" style="height:180px;width:140px;" />
-                </div>
-
-                <!-- Cột bên phải: Thông tin nhóm -->
-                <div class="col-md-9">                    
-                    <p style="color:var(--color-dark)"><strong>Tổng tiền :</strong> @Model.TotalEarnings.ToString("N0") đ</p>
-                    <p style="color:var(--color-dark)"><strong>Số thành viên :</strong> @Model.MemberCount</p>
-                    <p style="color:var(--color-dark)"><strong>Truyện đã đăng:</strong> @Model.Comics.Count</p>
-                    <p style="color:var(--color-dark)"><strong>Mô tả:</strong> @Model.Description</p>
+            <div style="position: absolute; bottom: 0; left: 0; display: flex; align-items: center; background-color: var(--color-white); padding: 15px 20px; border-top-right-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                <img src="@Url.Content("~/" + Model.TeamAvatar)" alt="Avatar"
+                     style="width: 120px; height: 120px; border-radius: 10px; object-fit: cover;">
+                <div style="margin-left: 20px;">
+                    <h2 style="margin: 0 0 5px 0;">@Model.TeamName</h2>
+                    <p style="margin: 2px 0; color: var(--color-dark);">Tổng tiền: <strong>@Model.TotalEarnings.ToString("N0") Xu</strong> </p>
+                    <p style="margin: 2px 0; color: var(--color-dark);">Số thành viên: <strong>@Model.MemberCount</strong> </p>
+                    <p style="margin: 2px 0; color: var(--color-dark);">Truyện đã đăng: <strong>@Model.Comics.Count</strong> </p>
+                    <p style="margin: 2px 0; color: var(--color-dark);">Mô tả: <strong>@Model.Description</strong> </p>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="header-table mb-3">
-        <h1>Thông Tin Thành Viên</h1>
-        <a href="@Url.Action("AddMember", "TranslationTeam", new { area = "Admin", teamId = Model.TeamId })" class="btn btn-success p-2">Thêm Thành Viên</a>
-    </div>
+        <div class="container" style="padding: 2rem;">
+            <div class="row">
+                <!-- Team Earnings Chart -->
+                <div class="col-md-6 mb-4 d-flex team-earnings-chart" style="height: 100%;">
+                    <div style="
+                background-color: var(--color-white);
+                border-radius: 10px;
+                padding: 1.5rem;
+                box-shadow: var(--box-shadow);
+                min-height: 380px;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+            ">
+                        <h2 style="margin-bottom: 1rem;">Thu nhập của nhóm dịch</h2>
+                        <canvas id="teamEarningsChart" style="max-width: 300px; max-height: 300px;)"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 d-flex published-comics-chart" style="height: 100%;">
+                    <div style="
+                background-color: var(--color-white);
+                border-radius: 10px;
+                padding: 1.5rem;
+                box-shadow: var(--box-shadow);
+                min-height: 380px;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                
+            ">
+                        <h2 style="margin-bottom: 1rem;">Truyện đã đăng theo tháng</h2>
+                        <canvas id="comicCountChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Họ Tên</th>
-                <th>Vai Trò</th>
-                <th>Ngày Tham Gia</th>
-                <th>Hàng Động</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.Members)
-            {
-                <tr>
-                    <td>@item.User.UserName</td>
-                    <td>
-                        @Html.Raw(item.IsLeader
-                                 ? "<span class=\"badge bg-success\">Trưởng nhóm👑</span>"
-                                 : "<span class=\"badge bg-primary\"> Thành viên👤")
-                    </td>
-                    <td>@item.JoinedAt.ToString("dd/MM/yyyy")</td>
-                    <td>
-                        <form asp-action="RemoveMember" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa thành viên này?');">
-                            <input type="hidden" name="teamId" value="@Model.TeamId" />
-                            <input type="hidden" name="userId" value="@item.UserId" />
-                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+
+
+        <div style="padding: 20px;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Thành Viên Nhóm Dịch</h2>
+                <a href="@Url.Action("AddMember", "TranslationTeam", new { area = "Admin", teamId = Model.TeamId })"
+                   class="btn btn-success p-2">Thêm Thành Viên</a>
+            </div>
+
+            <div class="member-grid"
+                 style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem;">
+                @foreach (var item in Model.Members)
+                {
+                    <div style="position: relative; background: var(--color-white); border-radius: 12px; overflow: hidden;
+                        box-shadow: var(--box-shadow); transition: transform 0.3s, box-shadow 0.3s;">
+                        <!-- Avatar nổi -->
+                        <div style="position: absolute; top: 30%; left: 50%; transform: translateX(-50%);
+                            z-index: 2;">
+                            <img src="@Url.Content("~/" + item.User.UserImage)" alt="Avatar"
+                                 style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+                                border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.2); background-color: white;">
+                        </div>
+                        <!-- Cover -->
+                        <div style="height: 150px;">
+                            <img src="@Url.Content("~/" + item.User.CoverUserImage)" alt="Cover"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <!-- Thông tin thành viên -->
+                        <div style="padding: 60px 15px 20px; text-align: center;">
+                            <h5 style="margin-bottom: 8px; font-size: 1.05rem; color: var(--color-dark)">
+                                @item.User.UserName
+                            </h5>
+                            <div style="margin-bottom: 12px;">
+                                @Html.Raw(item.IsLeader
+                                     ? "<span class='badge bg-success' style='padding: 6px 10px;'>Trưởng nhóm 👑</span>"
+                                     : "<span class='badge bg-primary' style='padding: 6px 10px;'>Thành viên 👤</span>")
+                            </div>
+
+                            <!-- Nhóm nút thao tác -->
+                            <div style="display: flex; justify-content: center; gap: 10px;">
+
+                                @if (!item.IsLeader)
+                                {
+                                    <form asp-action="UpdateLeader" method="post">
+                                        <input type="hidden" name="teamId" value="@Model.TeamId" />
+                                        <input type="hidden" name="newLeaderUserId" value="@item.UserId" />
+                                        <button type="submit" class="btn btn-edit btn-sm"
+                                                style="padding: 5px 10px; font-size: 0.9rem; background:#198754"
+                                                title="Đặt làm trưởng nhóm"
+                                                onclick="return confirm('Bạn có chắc chắn chọn người này làm trưởng nhóm?');">
+                                            <span class="material-icons-sharp">person_add_alt_1</span>
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="RemoveMember" method="post"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa thành viên này?');">
+                                    <input type="hidden" name="teamId" value="@Model.TeamId" />
+                                    <input type="hidden" name="userId" value="@item.UserId" />
+                                    <button type="submit" class="btn btn-delete btn-sm"
+                                            style="padding: 5px 10px; font-size: 0.9rem;"
+                                            title="Xóa thành viên">
+                                        <span class="material-icons-sharp">delete_forever</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // === BIỂU ĐỒ CỘT: Đăng truyện ===
+        const comicBarCtx = document.getElementById('comicCountChart').getContext('2d');
+        const comicLabels = @Html.Raw(Json.Serialize(ViewBag.ComicChartLabels));
+        const comicData = @Html.Raw(Json.Serialize(ViewBag.ComicChartData));
+
+        new Chart(comicBarCtx, {
+            type: 'bar',
+            data: {
+                labels: comicLabels,
+                datasets: [{
+                    label: 'Số lượng truyện đã đăng',
+                    data: comicData,
+                    backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                    borderColor: 'rgba(255, 159, 64, 1)',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString('vi-VN') + ' truyện';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // === BIỂU ĐỒ TRÒN: Thu nhập theo tháng ===
+        const earningsDoughnutCtx = document.getElementById('teamEarningsChart').getContext('2d');
+        const earningsLabels = @Html.Raw(Json.Serialize(ViewBag.EarningsChartLabels));
+        const earningsData = @Html.Raw(Json.Serialize(ViewBag.EarningsChartData));
+
+        const max = Math.max(...earningsData);
+        const min = Math.min(...earningsData);
+
+        function getColor(value) {
+            const percent = (value - min) / (max - min);
+            if (percent < 0.5) {
+                const r = 25;
+                const g = Math.round(135 + percent * 2 * (255 - 135));
+                const b = 84;
+                return `rgb(${r},${g},${b})`;
+            } else {
+                const r = Math.round(25 + (percent - 0.5) * 2 * (255 - 25));
+                const g = 255;
+                const b = 84;
+                return `rgb(${r},${g},${b})`;
+            }
+        }
+
+        const earningsColors = earningsData.map(value => getColor(value));
+
+        new Chart(earningsDoughnutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: earningsLabels,
+                datasets: [{
+                    label: 'Thu nhập theo tháng',
+                    data: earningsData,
+                    backgroundColor: earningsColors,
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 20,
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                let label = context.label || '';
+                                let value = context.parsed || 0;
+                                return `${label}: ${value.toLocaleString('vi-VN')} Xu`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

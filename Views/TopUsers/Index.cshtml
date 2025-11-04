@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Bảng xếp hạng";
+}
+
+<div class="home-tag mt-2">
+    <h1>
+        <div class="text_list_update">
+            <a href="">
+                <span class="material-icons-sharp icons-box">leaderboard</span>
+                <span>BẢNG XẾP HẠNG</span>
+            </a>
+        </div>
+    </h1>
+    <div class="sort">
+        <span class="material-icons-sharp">
+            verified
+        </span>
+    </div>
+</div>
+<div class="top-user-points-coin">
+    <div class="d-flex flex-column flex-md-row justify-content-between" style="gap:20px">
+ 
+        <div class="col-md-6 col-12 d-flex flex-column">
+            <div class="ranking-container p-3">
+                <h3 class="text-center title-user-rank">Top Tài Phú 💰</h3>
+                @if (ViewBag.TopUsersBySpentCoins != null)
+                {
+                    int rank = 1;
+                    @foreach (var user in ViewBag.TopUsersBySpentCoins)
+                    {
+                        <div class="ranking-card d-flex align-items-center p-2 rounded mb-2 ">
+                            <div class="rank-number">@rank</div>
+                            <div class="avatar-container position-relative mx-2">
+                                @if (!string.IsNullOrEmpty(user.FrameImage) && user.FrameImage != "media/item_image/default_frame.png")
+                                {
+                                    <img class="user-frame-index" src="@user.FrameImage" alt="Khung">
+                                }
+                                <img class="user-avatar-index rounded-circle" src="~/@user.UserImage" alt="@user.User.UserName">
+                            </div>
+                            <div class="user-info-index">
+                                <span class="user-name  top-user-display">
+                                    @user.User.UserName
+                                    @if (ViewBag.UserDisplayNames.ContainsKey(user.User.UserId))
+                                    {
+                                        <span class="top-user-rank" data-points="@user.Points">
+                                            @ViewBag.UserDisplayNames[user.User.UserId]
+                                        </span>
+                                    }
+                                </span>
+                                <span class="user-score text-warning">Đóng góp: @user.TotalSpent.ToString("0,#") vnđ</span>
+                            </div>
+                        </div>
+                        rank++;
+                    }
+                }
+                else
+                {
+                    <p class="mt-4 text-center text-warning">chưa có dữ liệu</p>
+                }
+            </div>
+        </div>
+
+        
+        <div class="col-md-6 col-12 d-flex flex-column">
+            <div class="ranking-container p-3">
+                <h4 class="text-center title-user-rank">Top Thành Viên 🏆</h4>
+                @if (ViewBag.TopUsersByPoints != null)
+                {
+                    int rank = 1;
+                    @foreach (var user in ViewBag.TopUsersByPoints)
+                    {
+                        <div class="ranking-card d-flex align-items-center p-2 rounded mb-2 ">
+                            <div class="rank-number">@rank</div>
+                            <div class="avatar-container position-relative mx-2">
+                                @if (user.CurrentFrame?.FrameImage != null)
+                                {
+                                    <img class="user-frame-index" src="@user.CurrentFrame.FrameImage" alt="Khung">
+                                }
+                                <img class="user-avatar-index rounded-circle" src="~/@user.UserImage" alt="@user.UserName">
+                            </div>
+                            <div class="user-info-index">
+                                <span class="user-name top-user-display">
+                                    @user.UserName
+                                    @if (ViewBag.UserDisplayNames.ContainsKey(user.UserId))
+                                    {
+                                        <span class="top-user-rank" data-points="@user.Points">
+                                            @ViewBag.UserDisplayNames[user.UserId]
+                                        </span>
+                                    }
+                                </span>
+                                <span class="user-score text-info">EXP: @user.Points.ToString("0,#")🧪</span>
+                            </div>
+                        </div>
+                        rank++;
+                    }
+                }
+                else
+                {
+                    <p class="mt-4 text-center text-warning">chưa có dữ liệu</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".top-user-display .top-user-rank").forEach(function (element) {
+            var points = parseInt(element.getAttribute("data-points")) || 0;
+
+            if (points >= 5000000) {
+                element.style.backgroundImage = "url('/media/icons/dien.gif')";
+            } else if (points >= 3000000) {
+                element.style.backgroundImage = "url('/media/icons/8.gif')";
+            } else if (points >= 100000) {
+                element.style.backgroundImage = "url('/media/icons/5.gif')";
+            } else if (points >= 80000) {
+                element.style.backgroundImage = "url('/media/icons/6.gif')";
+            } else if (points >= 40000) {
+                element.style.backgroundImage = "url('/media/icons/7.gif')";
+            } else if (points >= 20000) {
+                element.style.backgroundImage = "url('/media/icons/4.gif')";
+            } else if (points >= 1000) {
+                element.style.backgroundImage = "url('/media/icons/3.gif')";
+            } else {
+                element.style.backgroundImage = "none";
+            }
+        });
+    });
+</script>

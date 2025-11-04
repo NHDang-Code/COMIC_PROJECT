@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="EditUser" xml:space="preserve">
+        <value>사용자 수정</value>
+    </data>
+	<data name="UserName" xml:space="preserve">
+        <value>사용자 이름</value>
+	</data>
+	<data name="Email" xml:space="preserve">
+		<value>이메일</value>
+	</data>
+	<data name="Password" xml:space="preserve">
+		<value>비밀번호</value>
+	</data>
+	<data name="Role" xml:space="preserve">
+		<value>역할</value>
+	</data>
+	<data name="UserImage" xml:space="preserve">
+		<value>사용자 이미지</value>
+	</data>
+	<data name="CoverImage" xml:space="preserve">
+		<value>커버 이미지</value>
+	</data>
+	<data name="Coin" xml:space="preserve">
+        <value>코인 수</value>
+    </data>
+	<data name="Points" xml:space="preserve">
+        <value>포인트</value>
+    </data>
+	<data name="Day" xml:space="preserve">
+        <value>생성일</value>
+    </data>
+	<data name="Edit" xml:space="preserve">
+        <value>업데이트</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>돌아가기</value>
+    </data>
+</root>

@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="EditComic" xml:space="preserve">
+        <value>만화 수정</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>만화 제목</value>
+	</data>
+	<data name="Slug" xml:space="preserve">
+		<value>슬러그</value>
+	</data>
+	<data name="ComicAuthor" xml:space="preserve">
+		<value>작가</value>
+	</data>
+	<data name="Views" xml:space="preserve">
+		<value>조회수</value>
+	</data>
+	<data name="ComicDescription" xml:space="preserve">
+		<value>소개</value>
+	</data>
+	<data name="ComicImage" xml:space="preserve">
+		<value>만화 이미지</value>
+	</data>
+	<data name="Genre" xml:space="preserve">
+        <value>장르</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>번역 팀</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>국가</value>
+    </data>
+	<data name="Edit" xml:space="preserve">
+        <value>업데이트</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>돌아가기</value>
+    </data>
+</root>

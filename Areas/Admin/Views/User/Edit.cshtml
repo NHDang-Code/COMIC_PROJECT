@@ -1,7 +1,10 @@
-﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@model K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel
 
 <div class="create-comic">
-    <h2 class="title">Sửa Người Dùng</h2>
+    <h2 class="title">@Localizer["EditUser"]</h2>
     <form asp-action="Edit" method="post" class="comic-form" enctype="multipart/form-data">
 
         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -9,26 +12,26 @@
         <input type="hidden" asp-for="UserId" />
 
         <div class="form-group">
-            <label asp-for="UserName" for="comic-name">Tên Người Dùng</label>
+            <label asp-for="UserName" for="comic-name">@Localizer["UserName"]</label>
             <input asp-for="UserName" type="text" id="comic-name" placeholder="Nhập tên người dùng...">
             <span asp-validation-for="UserName" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label asp-for="UserEmail" for="comic-name">Email</label>
+            <label asp-for="UserEmail" for="comic-name">@Localizer["Email"]</label>
             <input asp-for="UserEmail" type="text" id="comic-name" placeholder="Nhập email..." readonly>
             <span asp-validation-for="UserEmail" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label asp-for="Password" for="comic-name">Mật Khẩu</label>
+            <label asp-for="Password" for="comic-name">@Localizer["Password"]</label>
             <input asp-for="Password" type="text" id="comic-name" value="@Model.Password" readonly">
             <span asp-validation-for="Password" class="text-danger"></span>
         </div>
 
         <!-- Vai Trò -->
         <div class="form-group">
-            <label asp-for="RoleId" class="form-label">Vai trò</label>
+            <label asp-for="RoleId" class="form-label">@Localizer["Role"]</label>
             <select asp-for="RoleId" class="form-control" asp-items="ViewBag.RoleId"></select>
             <span asp-validation-for="RoleId" class="text-danger"></span>
         </div>
@@ -36,7 +39,7 @@
 
         <!-- Ảnh Người Dùng -->
         <div class="mb-3">
-            <label class="form-label fw-bold">Ảnh Người Dùng</label>
+            <label class="form-label fw-bold">@Localizer["UserImage"]</label>
             <input type="file" class="form-control" name="UserImage" onchange="previewImage(event, 'userImagePreview')" />
             <div>
                 @if (!string.IsNullOrEmpty(Model.UserImage))
@@ -53,7 +56,7 @@
 
         <!-- Ảnh Bìa Người Dùng -->
         <div class="mb-3">
-            <label class="form-label fw-bold">Ảnh Bìa</label>
+            <label class="form-label fw-bold">@Localizer["CoverImage"]</label>
             <input type="file" class="form-control" name="CoverUserImage" onchange="previewImage(event, 'coverImagePreview')" />
             <div>
                 @if (!string.IsNullOrEmpty(Model.CoverUserImage))
@@ -70,15 +73,15 @@
 
         <!-- Coin -->
         <div class="mb-3">
-            <label asp-for="Coin" class="form-label fw-bold">Số Coin</label>
-            <input type="text" class="form-control" id="coinInput" value="@Model.Coin.ToString("N0")" oninput="formatCoinInput(this)" />
+            <label asp-for="Coin" class="form-label fw-bold">@Localizer["Coin"]</label>
+            <input type="text" class="form-control" id="coinInput" value="@Model.Coin.ToString("N0")" oninput="formatCoinInput(this)" readonly />
             <input type="hidden" asp-for="Coin" id="coinHidden" /> <!-- Giá trị thực -->
             <span asp-validation-for="Coin" class="text-danger"></span>
         </div>
 
         <!-- Điểm -->
         <div class="mb-3">
-            <label asp-for="Points" class="form-label fw-bold">Điểm</label>
+            <label asp-for="Points" class="form-label fw-bold">@Localizer["Points"]</label>
             <input type="text" class="form-control" id="pointsInput" value="@Model.Points.ToString("N0")" oninput="formatPointsInput(this)" />
             <input type="hidden" asp-for="Points" id="pointsHidden" /> <!-- Giá trị thực -->
             <span asp-validation-for="Points" class="text-danger"></span>
@@ -93,14 +96,14 @@
 
         <!-- Ngày Tạo -->
         <div class="mb-3">
-            <label asp-for="CreatedAt" class="form-label fw-bold">Ngày Tạo</label>
+            <label asp-for="CreatedAt" class="form-label fw-bold">@Localizer["Day"]</label>
             <input asp-for="CreatedAt" class="form-control" value="@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")" readonly />
             <span asp-validation-for="CreatedAt" class="text-danger"></span>
         </div>
 
         <div class="button-group">
-            <button type="submit" class="btn-submit">Sửa Người Dùng</button>
-            <a asp-action="Index" class="btn-cancel">Quay Lại</a>
+            <button type="submit" class="btn-submit">@Localizer["Edit"]</button>
+            <a asp-action="Index" class="btn-cancel">@Localizer["Back"]</a>
         </div>
     </form>
 </div>

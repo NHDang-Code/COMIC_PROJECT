@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Nạp tiền bằng MoMo";
+}
+
+
+<div class="recharge-wrapper">
+    <div class="recharge-card p-4 mb-4">
+        <form asp-action="CreatePayment" method="post">
+            <div class="form-group">
+                <label for="amount">Số tiền muốn nạp (VNĐ):</label>
+                <input type="number" name="amount" class="form-control" required min="1000" step="1000" />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-success">Tiến hành thanh toán</button>
+        </form>
+    </div>
+</div>
+

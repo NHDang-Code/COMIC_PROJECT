@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="EditComic" xml:space="preserve">
+        <value>Sửa Truyện Tranh</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+    <value>Tên truyện</value>
+	</data>
+	<data name="Slug" xml:space="preserve">
+		<value>Slug</value>
+	</data>
+	<data name="ComicAuthor" xml:space="preserve">
+		<value>Tác giả</value>
+	</data>
+	<data name="Views" xml:space="preserve">
+		<value>Lượt xem</value>
+	</data>
+	<data name="ComicDescription" xml:space="preserve">
+		<value>Giới thiệu</value>
+	</data>
+	<data name="ComicImage" xml:space="preserve">
+		<value>Ảnh truyện</value>
+	</data>
+	<data name="Genre" xml:space="preserve">
+        <value>Thể loại</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>Nhóm dịch</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>Quốc gia</value>
+    </data>
+	<data name="Edit" xml:space="preserve">
+        <value>Cập Nhật</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>Quay Lại</value>
+    </data>
+</root>

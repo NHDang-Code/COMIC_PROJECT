@@ -1,0 +1,100 @@
+﻿@model IEnumerable<K21CNT2_NguyenHaiDang_2110900067_DATN.ViewModels.ComicChapterViewModel>
+@{
+    ViewData["Title"] = "Tất Cả Truyện";
+    var paginate = ViewBag.Paginate as K21CNT2_NguyenHaiDang_2110900067_DATN.Models.Paginate;
+}
+
+<div class="home-tag mt-2">
+    <h1>
+        <div class="text_list_update">
+            <a href="">
+                <span class="material-icons-sharp icons-box">public</span>
+                <span>TẤT CẢ TRUYỆN</span>
+            </a>
+        </div>
+    </h1>
+    <div class="sort">
+        <span class="material-icons-sharp">
+            verified
+        </span>
+    </div>
+</div>
+
+<div class="list_comic_update">
+    @foreach (var item in Model)
+    {
+        <div class="comic-card">
+            <div class="card">
+                <a href="@Url.Action("Details", "Home", new {slug = item.Comic.Slug, id = item.Comic.ComicId })">
+                    <div class="image-container">
+                        <img src="@Url.Content("~/" + item.Comic.ComicImage)" alt="@item.Comic.ComicName">
+
+                        @if (item.Comic.CreatedDate >= DateTime.Now.AddDays(-7))
+                        {
+                            <div class="new-badge">New</div>
+                        }
+                        else if (item.Comic.Views >= 500)
+                        {
+                            <div class="hot-tag">Hot</div>
+                        }
+
+                        <div class="overlay">@item.Comic.TimeAgo</div>
+                    </div>
+                </a>
+                <div class="card-body">
+                    <h5 class="card-title">@item.Comic.ComicName</h5>
+                    <div class="chapter-info">
+                        @if (item.LatestChapter != null)
+                        {
+                            <a href="@Url.Action("Index", "Chapter", new { id = item.LatestChapter.ChapterId })" style="text-decoration: none; font-style: italic;color:#fff">
+                                <span>Chương: @item.LatestChapter.ChapterNumber</span>
+                            </a>
+                        }
+                        else
+                        {
+                            <span>Không có chương</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+</div>
+
+<div class="pagination-container">
+    @if (paginate != null)
+    {
+        <ul class="pagination-comic">
+
+            @* Nút về trang trước *@
+            @if (paginate.CurrentPage > paginate.StartPage)
+            {
+                <li class="page-item-comic">
+                    <a class="page-link-comic prev-page"
+                       href="@Url.Action("Index", "ComicAll", new { id = ViewBag.ComicId, page = paginate.CurrentPage - 1 })">«</a>
+                </li>
+            }
+
+            @* Các trang *@
+            @for (int i = paginate.StartPage; i <= paginate.EndPage; i++)
+            {
+                <li class="page-item-comic">
+                    <a class="page-link-comic @(i == paginate.CurrentPage ? "active" : "")"
+                       href="@Url.Action("Index", "ComicAll", new { id = ViewBag.ComicId, page = i })">@i</a>
+                </li>
+            }
+
+            @* Nút tới trang sau *@
+            @if (paginate.CurrentPage < paginate.EndPage)
+            {
+                <li class="page-item-comic">
+                    <a class="page-link-comic next-page"
+                       href="@Url.Action("Index", "ComicAll", new { id = ViewBag.ComicId, page = paginate.CurrentPage + 1 })">»</a>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+

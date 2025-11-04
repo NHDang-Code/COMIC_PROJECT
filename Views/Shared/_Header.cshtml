@@ -26,7 +26,6 @@
             <span class="material-icons-sharp">lightbulb</span>
         </div>
 
-
         <div class="search-bar">
             <input type="text" id="search-input" placeholder="Tìm Kiếm..." autocomplete="off">
             <button type="submit" id="search-button">
@@ -34,70 +33,74 @@
             </button>
             <div id="search-results" class="search-results"></div>
         </div>
-
     </div>
 
-    <div class="user-profle">
-        @if (User.Identity.IsAuthenticated)
-        {
-            <div class="user-avatar-container">
-                <div class="avatar-wrapper">
-                    @if (!string.IsNullOrEmpty(frameImage))
-                    {
-                        <img src="@Url.Content(frameImage)" alt="frame" class="frame-img" />
-                    }
-                    <img src="@Url.Content($"/{User.FindFirst("UserImage")?.Value}")" alt="avatar" class="avatar-img" />
-                </div>
-                <span class="material-icons-sharp" onclick="toggleLogoutMenu()">arrow_drop_down</span>
-            </div>
+  
+    <div class="header-user-section d-flex align-items-center">
+        <div class="mobile-search-wrapper">
+            <button id="mobile-search-toggle" class="mobile-search-icon">
+                <span class="material-icons-sharp">search</span>
+            </button>
+        </div>
 
-            <div class="user-menu">
-                <ul>
-                    <li>
-                        <a href="">
-                            <h3>Profile</h3>
-                            <span class="material-icons-sharp">group</span>             
-                        </a>
-                    </li>
-                    <li>
-                        <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
-                            <a href="javascript:void(0);" onclick="document.getElementById('logoutForm').submit();">
-                                <h3>Đăng Xuất</h3>
-                                <span class="material-icons-sharp">logout</span>                     
+        @await Component.InvokeAsync("Notification")      
+
+        <div class="user-profle">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="user-avatar-container">
+                    <div class="avatar-wrapper">
+                        @if (!string.IsNullOrEmpty(frameImage))
+                        {
+                            <img src="@Url.Content(frameImage)" alt="frame" class="frame-img" />
+                        }
+                        <img src="@Url.Content($"/{User.FindFirst("UserImage")?.Value}")" alt="avatar" class="avatar-img" />
+                    </div>
+                    <span class="material-icons-sharp" onclick="toggleLogoutMenu()">arrow_drop_down</span>
+                </div>
+
+                <div class="user-menu">
+                    <ul>
+                        <li>
+                            <a href="@Url.Action("Index", "ProfileUser")">
+                                <h3>Profile</h3>
+                                <span class="material-icons-sharp">group</span>
                             </a>
-                        </form>
-                    </li>
-                    
-                </ul>
-            </div>          
-        }
-        else
-        {
-            <a href="@Url.Action("Login", "Account")">Đăng Nhập</a>
-        }
-       
-        
-    </div>   
+                            <a href="@Url.Action("Index", "MoMoPay")">
+                                <h3>Nạp Tiền</h3>
+                                <span class="material-icons-sharp">account_balance</span>
+                            </a>
+                        </li>
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+                                <a href="javascript:void(0);" onclick="document.getElementById('logoutForm').submit();">
+                                    <h3>Đăng Xuất</h3>
+                                    <span class="material-icons-sharp">logout</span>
+                                </a>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <a href="@Url.Action("Login", "Account")" class="login-box">Đăng Nhập</a>
+            }
+        </div>
+    </div>
 </div>
 
-@* <script>
 
-    function toggleLogoutMenu() {
-        const menu = document.querySelector('.user-menu');
-        menu.classList.toggle('active');
-    }
+<div id="mobile-search-bar" class="mobile-search-bar">
+    <input type="text" placeholder="Tìm kiếm truyện..." id="mobile-search-input" />
+    <button type="submit" id="mobile-search-button">
+        <span class="material-icons-sharp">search</span>
+    </button>
+    <button type="button" id="mobile-search-close">
+        <span class="material-icons-sharp">close</span>
+    </button>
+    <div id="mobile-search-results" class="search-results"></div>
+</div>
 
 
-    document.addEventListener('click', function (event) {
-        const menu = document.querySelector('.user-menu');
-        const avatarContainer = document.querySelector('.user-avatar-container');
 
-    
-        if (menu && avatarContainer) {
-            if (!avatarContainer.contains(event.target) && !menu.contains(event.target)) {
-                menu.classList.remove('active');
-            }
-        }
-    });
-
-</script> *@

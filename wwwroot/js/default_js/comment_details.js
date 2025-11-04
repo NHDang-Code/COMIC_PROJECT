@@ -54,7 +54,10 @@
         }
     });
 
-    
+    function getCurrentPage() {
+        const params = new URLSearchParams(window.location.search);
+        return params.has("page") ? parseInt(params.get("page")) : 1;
+    }
 
     //Gửi bình luận con
     $(document).on('click', '.submit-reply', function () {
@@ -102,6 +105,7 @@
         }
 
         var cleanedContent = content;
+        var currentPage = getCurrentPage();
 
         $.ajax({
             url: '/Comment/AddComment',
@@ -111,7 +115,8 @@
                 ComicId: comicId,
                 Content: cleanedContent,
                 ParentId: commentId,
-                RepliedToUserId: repliedToUserId
+                RepliedToUserId: repliedToUserId,
+                Page: currentPage
             }),
             success: function (response) {
                 if (response.success) {  

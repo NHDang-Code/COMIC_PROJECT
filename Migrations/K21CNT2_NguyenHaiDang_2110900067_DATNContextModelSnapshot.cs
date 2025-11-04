@@ -292,6 +292,9 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Migrations
                     b.Property<DateTime?>("LastReadAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("ScrollY")
+                        .HasColumnType("int");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -376,6 +379,85 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Migrations
                     b.ToTable("Likes");
                 });
 
+            modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.MomoCreateModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OrderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PayType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TransId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("MomoCreates");
+                });
+
+            modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.MomoPayModel", b =>
+                {
+                    b.Property<int>("MomoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MomoId"));
+
+                    b.Property<decimal>("AmountMomo")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("ApprovedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("TransferContent")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("MomoId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("MomoPays");
+                });
+
             modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.NationModel", b =>
                 {
                     b.Property<int>("NationId")
@@ -392,6 +474,56 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Migrations
                     b.HasKey("NationId");
 
                     b.ToTable("Nations");
+                });
+
+            modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.NotificationModel", b =>
+                {
+                    b.Property<int>("NotificationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NotificationId"));
+
+                    b.Property<int?>("CommentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Content")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Link")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("MomoId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Type")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("NotificationId");
+
+                    b.HasIndex("CommentId");
+
+                    b.HasIndex("MomoId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notifications");
                 });
 
             modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.PaymentHistoryModel", b =>
@@ -567,6 +699,9 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Migrations
 
                     b.Property<int?>("LevelTypeId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("LockoutEndTime")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Password")
                         .IsRequired()
@@ -776,6 +911,51 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.MomoCreateModel", b =>
+                {
+                    b.HasOne("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel", "User")
+                        .WithMany("MomoCreates")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.MomoPayModel", b =>
+                {
+                    b.HasOne("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel", "User")
+                        .WithMany("MomoPays")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.NotificationModel", b =>
+                {
+                    b.HasOne("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.CommentModel", "Comment")
+                        .WithMany()
+                        .HasForeignKey("CommentId");
+
+                    b.HasOne("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.MomoPayModel", "MomoPay")
+                        .WithMany()
+                        .HasForeignKey("MomoId");
+
+                    b.HasOne("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Comment");
+
+                    b.Navigation("MomoPay");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.PaymentHistoryModel", b =>
                 {
                     b.HasOne("K21CNT2_NguyenHaiDang_2110900067_DATN.Models.ChapterModel", "Chapter")
@@ -948,6 +1128,10 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Migrations
                     b.Navigation("Likes");
 
                     b.Navigation("Members");
+
+                    b.Navigation("MomoCreates");
+
+                    b.Navigation("MomoPays");
 
                     b.Navigation("PaymentHistories");
 

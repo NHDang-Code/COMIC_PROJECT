@@ -33,7 +33,10 @@
                             <span class="material-icons-sharp">
                                 face
                             </span>
-                            Tác Giả: @Model.ComicAuthor
+                            Tác Giả: 
+                            <a href="@Url.Action("ByAuthor", "Home", new { author = Model.ComicAuthor })">
+                                @Model.ComicAuthor
+                            </a>
                         </p>
                     </li>
                     <li class="status row">
@@ -42,6 +45,14 @@
                                 signal_cellular_alt
                             </span>
                             Tình Trạng: @Model.Status
+                        </p>
+                    </li>
+                    <li class="row">
+                        <p class="name col-xs-3">
+                            <span class="material-icons-sharp">
+                                visibility
+                            </span>
+                            Lượt Xem: @Model.Views.ToString("0,#")
                         </p>
                     </li>
                     <li class="row">
@@ -60,14 +71,7 @@
                             Theo Dõi: @ViewBag.TotalFollows?.ToString("0,#")
                         </p>
                     </li>
-                    <li class="row">
-                        <p class="name col-xs-3">
-                            <span class="material-icons-sharp">
-                                visibility
-                            </span>
-                            Lượt Xem: @Model.Views.ToString("0,#")
-                        </p>
-                    </li>
+                    
                 </ul>
                 
             </div>
@@ -85,8 +89,17 @@
             <div class="comic-details-menu">
                 <button class="btn btn-success" onclick="location.href='@Url.Action("ReadFromStart", "Home", new { comicId = Model.ComicId })'">
                     Đọc Từ Đầu
-                    <span class="material-icons-sharp">history_edu</span>
+                    <span class="material-icons-sharp">collections</span>
                 </button>
+                @if (ViewBag.HasStartedReading)
+                {
+                    <button class="btn btn-primary" onclick="location.href='@Url.Action("ContinueReading", "Home", new { comicId = Model.ComicId })'">
+                        Đọc Tiếp
+                        <span class="material-icons-sharp">
+                            local_offer
+                        </span>
+                    </button>
+                }
                 <button id="follow-btn" class="btn @(ViewBag.IsFollowed ? "btn-outline-danger followed" : "btn-danger")" onclick="toggleFollow(@Model.ComicId)">
                     @(ViewBag.IsFollowed ? "Đã Theo Dõi" : "Theo Dõi")
                     <span class="material-icons-sharp">favorite</span>
@@ -98,15 +111,7 @@
                         thumb_up
                     </span>
                 </button>
-                @if (ViewBag.HasStartedReading)
-                {
-                    <button class="btn btn-primary" onclick="location.href='@Url.Action("ContinueReading", "Home", new { comicId = Model.ComicId })'">
-                        Đọc Tiếp
-                        <span class="material-icons-sharp">
-                            double_arrow
-                        </span>
-                    </button>
-                }
+                
             </div>
         </div>
     </div>
@@ -295,10 +300,10 @@
             }
 
             <div class="pagination">
-                @* @if (ViewBag.CurrentPage > 1)
+                @if (ViewBag.CurrentPage > 1)
                 {
                     <a href="@Url.Action("Details", "Home", new { id = ViewBag.ComicId, page = ViewBag.CurrentPage - 1 })" class="prev-page">«</a>
-                } *@
+                }
 
                 @for (int i = 1; i <= ViewBag.TotalPages; i++)
                 {
@@ -306,10 +311,10 @@
                 }
 
 
-                @* @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
                 {
                     <a href="@Url.Action("Details", "Home", new { id = ViewBag.ComicId, page = ViewBag.CurrentPage + 1 })" class="next-page">»</a>
-                } *@
+                }
 
             </div>
         </div>

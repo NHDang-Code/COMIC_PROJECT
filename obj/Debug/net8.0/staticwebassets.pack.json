@@ -33,6 +33,14 @@
       "PackagePath": "staticwebassets\\js\\default_js\\default.js"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\default_js\\displayname_details.js",
+      "PackagePath": "staticwebassets\\js\\default_js\\displayname_details.js"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\default_js\\favorite_comic.js",
+      "PackagePath": "staticwebassets\\js\\default_js\\favorite_comic.js"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\default_js\\follow_details.js",
       "PackagePath": "staticwebassets\\js\\default_js\\follow_details.js"
     },
@@ -41,8 +49,16 @@
       "PackagePath": "staticwebassets\\js\\default_js\\header.js"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\default_js\\history_comic.js",
+      "PackagePath": "staticwebassets\\js\\default_js\\history_comic.js"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\default_js\\like_details.js",
       "PackagePath": "staticwebassets\\js\\default_js\\like_details.js"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\default_js\\profile_user.js",
+      "PackagePath": "staticwebassets\\js\\default_js\\profile_user.js"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\js\\site.js",
@@ -277,6 +293,10 @@
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\1.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\1.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\3.jpg",
       "PackagePath": "staticwebassets\\media\\comic_image\\3.jpg"
     },
@@ -289,6 +309,10 @@
       "PackagePath": "staticwebassets\\media\\comic_image\\chuyen-the-ma-than-ky_1735784958.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\cu-co-gang-het-suc-de-hoi-han_1752078421.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\cu-co-gang-het-suc-de-hoi-han_1752078421.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\danh-dau-chin-van-nam-tien-nhiem-dao-lu-muon-chem-chet-ta_1721469804.jpg",
       "PackagePath": "staticwebassets\\media\\comic_image\\danh-dau-chin-van-nam-tien-nhiem-dao-lu-muon-chem-chet-ta_1721469804.jpg"
     },
@@ -297,12 +321,32 @@
       "PackagePath": "staticwebassets\\media\\comic_image\\daoquyditien_1741765330.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\ho-so-ac-nhan_1752213061.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\ho-so-ac-nhan_1752213061.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\hoa-ra-ta-da-vo-dich-tu-lau-1708445275_1729577972.jpg",
       "PackagePath": "staticwebassets\\media\\comic_image\\hoa-ra-ta-da-vo-dich-tu-lau-1708445275_1729577972.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\imgi_4_001.jpeg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\imgi_4_001.jpeg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\ke-song-sot-manh-nhat_1747490350.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\ke-song-sot-manh-nhat_1747490350.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\kyojiri-tsuma-keiko-to-zetsurin-sukebe-jii.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\kyojiri-tsuma-keiko-to-zetsurin-sukebe-jii.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\langtienkydan.jpg",
       "PackagePath": "staticwebassets\\media\\comic_image\\langtienkydan.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\lỏ.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\lỏ.jpg"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\mao-hiem-gia-cuoi-cung-1374.jpg",
@@ -311,6 +355,14 @@
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\moi-tuan-ta-co-mot-nghe-nghiep-moi_1634743645.jpg",
       "PackagePath": "staticwebassets\\media\\comic_image\\moi-tuan-ta-co-mot-nghe-nghiep-moi_1634743645.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\musuko-no-migawari-ni-ijimekko-ni-karada-o-sashidasu-kimajime-de-okatai-bakunyuu-mama-175x238.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\musuko-no-migawari-ni-ijimekko-ni-karada-o-sashidasu-kimajime-de-okatai-bakunyuu-mama-175x238.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\shinen-ni-makareru-hitozuma-saimin-netorare.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\shinen-ni-makareru-hitozuma-saimin-netorare.jpg"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\ta-troi-sinh-da-la-nhan-vat-phan-dien_1639360399.jpg",
@@ -337,6 +389,30 @@
       "PackagePath": "staticwebassets\\media\\comic_image\\vantotoicuongtong.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\wild-suzi-s-uncotrollable-lust-175x238.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\wild-suzi-s-uncotrollable-lust-175x238.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\xuyen-khong-thanh-npc-ta-co-lao-ba-che-cho_1750928041.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\xuyen-khong-thanh-npc-ta-co-lao-ba-che-cho_1750928041.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\comic_image\\yabai-yo-bakunyuu-yankee-musume-ricchan-227x300.jpg",
+      "PackagePath": "staticwebassets\\media\\comic_image\\yabai-yo-bakunyuu-yankee-musume-ricchan-227x300.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\0a6323a2-909d-4a0a-94d6-a67020335eec.gif",
+      "PackagePath": "staticwebassets\\media\\cover_image\\0a6323a2-909d-4a0a-94d6-a67020335eec.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\17ecc0b6-c25b-4da2-a927-01eda1c3c571.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\17ecc0b6-c25b-4da2-a927-01eda1c3c571.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\18e20b35-f584-457b-9294-ef257487fd14.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\18e20b35-f584-457b-9294-ef257487fd14.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\2efe67de-7e2f-427a-ac62-5237c6acbc74.jpg",
       "PackagePath": "staticwebassets\\media\\cover_image\\2efe67de-7e2f-427a-ac62-5237c6acbc74.jpg"
     },
@@ -361,8 +437,24 @@
       "PackagePath": "staticwebassets\\media\\cover_image\\68ca8e61-0f88-481e-8ea6-893a2518671a.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\7d1ed239-aade-481e-975c-fbb981a65c79.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\7d1ed239-aade-481e-975c-fbb981a65c79.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\8af96246-13cd-4d14-b0f3-810bfa2618b3.jpg",
       "PackagePath": "staticwebassets\\media\\cover_image\\8af96246-13cd-4d14-b0f3-810bfa2618b3.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\93d19d6c-29fa-4f66-a2f4-12d97acc5dec.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\93d19d6c-29fa-4f66-a2f4-12d97acc5dec.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\anhbiadep.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\anhbiadep.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\b3565a03-3a2b-4b3c-9298-b2f2e46151cd.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\b3565a03-3a2b-4b3c-9298-b2f2e46151cd.jpg"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\b993a3a9-760a-4d06-a634-ad5a80b45b7c.jpg",
@@ -377,12 +469,48 @@
       "PackagePath": "staticwebassets\\media\\cover_image\\cover_image.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\ea7da83b-03f2-4fe9-9d0f-3cec7d548211.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\ea7da83b-03f2-4fe9-9d0f-3cec7d548211.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\ebb8e72b-d6fc-40df-8a59-52418034db84.jpg",
       "PackagePath": "staticwebassets\\media\\cover_image\\ebb8e72b-d6fc-40df-8a59-52418034db84.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\cover_image\\ee12449f-15e5-4d94-94fe-4dff7c149cfe.jpg",
+      "PackagePath": "staticwebassets\\media\\cover_image\\ee12449f-15e5-4d94-94fe-4dff7c149cfe.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\3.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\3.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\4.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\4.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\5.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\5.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\6.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\6.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\7.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\7.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\8.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\8.gif"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\avatar_thor_gift.gif",
       "PackagePath": "staticwebassets\\media\\icons\\avatar_thor_gift.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\bu.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\bu.gif"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\co_han_quoc.png",
@@ -397,6 +525,14 @@
       "PackagePath": "staticwebassets\\media\\icons\\co_viet_nam.png"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\dien.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\dien.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\happy.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\happy.gif"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\logo_dragon.jpg",
       "PackagePath": "staticwebassets\\media\\icons\\logo_dragon.jpg"
     },
@@ -405,8 +541,32 @@
       "PackagePath": "staticwebassets\\media\\icons\\logo_dragon_icons.png"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\icons\\siuu.gif",
+      "PackagePath": "staticwebassets\\media\\icons\\siuu.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\78365455-42ea-4700-b93c-ee9cb67291a9.gif",
+      "PackagePath": "staticwebassets\\media\\team_image\\78365455-42ea-4700-b93c-ee9cb67291a9.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\8fb021b8-478c-44a3-9522-f80d2ae8d63b.gif",
+      "PackagePath": "staticwebassets\\media\\team_image\\8fb021b8-478c-44a3-9522-f80d2ae8d63b.gif"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\c4afea9f-0623-4933-891f-00a3ddc892a7.jpg",
       "PackagePath": "staticwebassets\\media\\team_image\\c4afea9f-0623-4933-891f-00a3ddc892a7.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\d7a483a3-9e36-4d46-8b8e-e8553e583e91.webp",
+      "PackagePath": "staticwebassets\\media\\team_image\\d7a483a3-9e36-4d46-8b8e-e8553e583e91.webp"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\d9264bae-591c-44c1-8b74-ea1e714adc91.jpg",
+      "PackagePath": "staticwebassets\\media\\team_image\\d9264bae-591c-44c1-8b74-ea1e714adc91.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\edf72e16-184e-436b-943e-4470b9eb9309.jpg",
+      "PackagePath": "staticwebassets\\media\\team_image\\edf72e16-184e-436b-943e-4470b9eb9309.jpg"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\team_image\\fe056841-1fe2-44af-8dd0-3011904707cd.jpg",
@@ -417,12 +577,52 @@
       "PackagePath": "staticwebassets\\media\\team_image\\logo_dragon.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\0551024d-bef1-40f0-976b-14673bd57fef.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\0551024d-bef1-40f0-976b-14673bd57fef.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\0b61f0cc-7983-4dd2-aa50-f488218ac387.jpg",
       "PackagePath": "staticwebassets\\media\\user_image\\0b61f0cc-7983-4dd2-aa50-f488218ac387.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\16592d1d-5dcb-4639-beb3-42ecc97c3604.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\16592d1d-5dcb-4639-beb3-42ecc97c3604.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\19e3823a-99a1-4d09-9249-2cc085b6b027.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\19e3823a-99a1-4d09-9249-2cc085b6b027.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\2406c146-94c2-40e7-ade9-2d5d866561e5.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\2406c146-94c2-40e7-ade9-2d5d866561e5.gif"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\2c46c9b8-2f18-4bf4-a2bb-2e3126a22cb7.jpg",
       "PackagePath": "staticwebassets\\media\\user_image\\2c46c9b8-2f18-4bf4-a2bb-2e3126a22cb7.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\3fdc105b-f790-401b-9aec-7fd22c044c3d.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\3fdc105b-f790-401b-9aec-7fd22c044c3d.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\405b0e10-41ec-4fef-a540-4c983cb4932d.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\405b0e10-41ec-4fef-a540-4c983cb4932d.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\429b394e-a377-48c6-9b54-ab41daa7beba.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\429b394e-a377-48c6-9b54-ab41daa7beba.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\64a0364e-f483-48b1-b061-94ef26acede8.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\64a0364e-f483-48b1-b061-94ef26acede8.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\66634159-8c2c-4fa8-96cb-711b7ae60bda.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\66634159-8c2c-4fa8-96cb-711b7ae60bda.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\6a005ede-8573-451f-8dde-cd15e7e501b6.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\6a005ede-8573-451f-8dde-cd15e7e501b6.gif"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\7231b1dc-422b-4e94-aa20-30d01a33f05a.jpg",
@@ -437,12 +637,44 @@
       "PackagePath": "staticwebassets\\media\\user_image\\7c85d85b-ac22-4757-81b5-4169ded66b90.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\84cbd130-7481-476d-bfd4-5d75e773b8bb.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\84cbd130-7481-476d-bfd4-5d75e773b8bb.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\89afa7a0-b7ab-4616-a19d-f2339cdaa745.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\89afa7a0-b7ab-4616-a19d-f2339cdaa745.gif"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\8f1d562a-477f-40e3-994c-b334652e584b.gif",
+      "PackagePath": "staticwebassets\\media\\user_image\\8f1d562a-477f-40e3-994c-b334652e584b.gif"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\96081ba9-4866-44b7-a889-8990715ba688.jpg",
       "PackagePath": "staticwebassets\\media\\user_image\\96081ba9-4866-44b7-a889-8990715ba688.jpg"
     },
     {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\b202adfc-c783-4a8a-803c-2929c31f8571.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\b202adfc-c783-4a8a-803c-2929c31f8571.jpg"
+    },
+    {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\b2350a92-695f-46b0-a7d8-65c6eebcf253.jpg",
       "PackagePath": "staticwebassets\\media\\user_image\\b2350a92-695f-46b0-a7d8-65c6eebcf253.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\d2a0cf64-21a2-4320-bfa4-b6c4e3fdde27.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\d2a0cf64-21a2-4320-bfa4-b6c4e3fdde27.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\d83b6c8e-da61-460b-bda9-6acc47b4eb52.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\d83b6c8e-da61-460b-bda9-6acc47b4eb52.jpg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\f631ac9c-9a6f-4578-a5a9-4ca7c1ebf9a8.jpeg",
+      "PackagePath": "staticwebassets\\media\\user_image\\f631ac9c-9a6f-4578-a5a9-4ca7c1ebf9a8.jpeg"
+    },
+    {
+      "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\f97aeadd-26c1-46fe-9ddd-9ad79e515d89.jpg",
+      "PackagePath": "staticwebassets\\media\\user_image\\f97aeadd-26c1-46fe-9ddd-9ad79e515d89.jpg"
     },
     {
       "Id": "D:\\ASP\\K21CNT2_NguyenHaiDang_2110900067_DATN\\wwwroot\\media\\user_image\\logo_dragon.jpg",

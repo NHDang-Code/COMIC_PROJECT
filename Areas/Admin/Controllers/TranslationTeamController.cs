@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
+using System.Security.Claims;
 
 namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
 {
@@ -73,11 +74,60 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             var availableUsers = await _context.Users
                 .Where(u => !_context.TeamMembers.Any(m => m.TeamId == id && m.UserId == u.UserId))
                 .ToListAsync();
-
             ViewBag.AvailableUsers = new SelectList(availableUsers, "UserId", "UserName");
+
+            // === 1. Biểu đồ thu nhập theo tháng ===
+            var earningsRaw = await _context.PaymentHistories
+                .Where(p => p.TeamId == id && p.Status == "Success")
+                .GroupBy(p => new { p.PaymentDate.Year, p.PaymentDate.Month })
+                .Select(g => new
+                {
+                    Year = g.Key.Year,
+                    Month = g.Key.Month,
+                    Total = g.Sum(p => p.Amount)
+                })
+                .ToListAsync();
+
+            var earningsByMonth = earningsRaw
+                .Select(g => new
+                {
+                    Month = $"{g.Month:00}/{g.Year}",
+                    Total = g.Total
+                })
+                .OrderBy(x => x.Month)
+                .ToList();
+
+            ViewBag.EarningsChartLabels = earningsByMonth.Select(e => e.Month).ToList();
+            ViewBag.EarningsChartData = earningsByMonth.Select(e => e.Total).ToList();
+
+            // === 2. Biểu đồ số truyện đã đăng theo tháng (Pie Chart) ===
+            var comicStatsRaw = await _context.Comics
+                .Where(c => c.TeamId == id)
+                .GroupBy(c => new { c.CreatedDate.Year, c.CreatedDate.Month })
+                .Select(g => new
+                {
+                    Year = g.Key.Year,
+                    Month = g.Key.Month,
+                    Count = g.Count()
+                })
+                .ToListAsync();
+
+            var comicStats = comicStatsRaw
+                .Select(x => new
+                {
+                    Month = $"{x.Month:00}/{x.Year}",
+                    Count = x.Count
+                })
+                .OrderBy(x => x.Month)
+                .ToList();
+
+            ViewBag.ComicChartLabels = comicStats.Select(x => x.Month).ToList();
+            ViewBag.ComicChartData = comicStats.Select(x => x.Count).ToList();
 
             return View(team);
         }
+
+
 
         [HttpGet]
         public IActionResult Create()
@@ -321,6 +371,43 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateLeader(int teamId, int newLeaderUserId)
+        {
+            // Hủy trưởng nhóm cũ (nếu có)
+            var currentLeader = await _context.TeamMembers
+                .FirstOrDefaultAsync(m => m.TeamId == teamId && m.IsLeader);
+
+            if (currentLeader != null)
+            {
+                currentLeader.IsLeader = false;
+                _context.TeamMembers.Update(currentLeader);
+            }
+
+            // Gán người mới làm trưởng nhóm
+            var newLeader = await _context.TeamMembers
+                .FirstOrDefaultAsync(m => m.TeamId == teamId && m.UserId == newLeaderUserId);
+
+            if (newLeader != null)
+            {
+                newLeader.IsLeader = true;
+                _context.TeamMembers.Update(newLeader);
+                await _context.SaveChangesAsync();
+
+                TempData["success"] = "Đã cập nhật trưởng nhóm thành công!";
+            }
+            else
+            {
+                TempData["error"] = "Không tìm thấy thành viên để cập nhật.";
+            }
+
+            return RedirectToAction("Details", new { id = teamId });
+        }
+
+
+
+
+        [HttpPost]
         public async Task<IActionResult> RemoveMember(int teamId, int userId)
         {
             var member = await _context.TeamMembers
@@ -332,11 +419,28 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             }
 
             _context.TeamMembers.Remove(member);
+
+            // Sau khi xóa, nếu user không còn là thành viên của bất kỳ nhóm nào, chuyển RoleId thành 3
+            var user = await _context.Users.FindAsync(userId);
+            if (user != null && user.RoleId != 1) // Không thay đổi nếu là Admin
+            {
+                // Kiểm tra xem user còn trong nhóm nào khác không
+                var isStillInAnyTeam = await _context.TeamMembers
+                    .AnyAsync(m => m.UserId == userId && m.TeamId != teamId);
+
+                if (!isStillInAnyTeam)
+                {
+                    user.RoleId = 3; // Bình thường
+                    _context.Users.Update(user);
+                }
+            }
+
             await _context.SaveChangesAsync();
 
             TempData["success"] = "Đã xóa thành viên khỏi nhóm dịch!";
             return RedirectToAction("Details", new { id = teamId });
         }
+
 
 
 

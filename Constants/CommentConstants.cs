@@ -6,5 +6,7 @@
         public string Content { get; set; }
         public int? ParentId { get; set; }
         public int? RepliedToUserId { get; set; }
+
+        public int? Page { get; set; }
     }
 }

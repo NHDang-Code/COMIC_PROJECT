@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="DeleteComic">
+		<value>刪除漫畫</value>
+	</data>
+	<data name="Management">
+		<value>您確定要刪除漫畫：</value>
+	</data>
+	<data name="No">
+		<value>否？</value>
+	</data>
+	<data name="ComicName">
+		<value>漫畫名稱</value>
+	</data>
+	<data name="Delete" xml:space="preserve">
+        <value>刪除漫畫</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>返回</value>
+    </data>
+</root>

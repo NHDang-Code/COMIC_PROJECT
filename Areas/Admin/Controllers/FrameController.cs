@@ -27,14 +27,13 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 query = query.Where(f => f.FrameName.Contains(search));
             }
 
-            int totalItems = await query.CountAsync(); // Count the total items after filtering by search
+            int totalItems = await query.CountAsync();
 
-            // Calculate pagination details
+            
             var paginate = new Paginate(totalItems, page, pageSize);
 
-            // Get the list of frames for the current page
             var frames = await query
-                .OrderBy(f => f.FrameId)
+                .OrderByDescending(f => f.FrameId)
                 .Skip((paginate.CurrentPage - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();

@@ -21,6 +21,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Controllers
         [HttpPost]
         public async Task<IActionResult> AddComment([FromBody] CommentConstants constants)
         {
+            
             if (string.IsNullOrWhiteSpace(constants.Content))
             {
                 return BadRequest("Nội dung bình luận không được để trống.");
@@ -79,10 +80,38 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Controllers
             _context.Comments.Add(comment);
             await _context.SaveChangesAsync();
 
+            if (repliedToUserId.HasValue && repliedToUserId.Value != userId)
+            {
+                var comic = await _context.Comics.FindAsync(constants.ComicId);
+                var page = constants.Page ?? 1;
+
+                var notification = new NotificationModel
+                {
+                    UserId = repliedToUserId.Value,
+                    Title = "Phản hồi bình luận",
+                    Content = $"{user.UserName}: {TruncateContent(cleanedContent, 100)}",
+                    Link = $"/truyen-tranh/{comic.Slug}-{comic.ComicId}?page={page}#comment-{comment.CommentId}",
+                    Type = "comment",
+                    CommentId = comment.CommentId,
+                    CreatedAt = DateTime.UtcNow.AddHours(7)
+                };
+
+                _context.Notifications.Add(notification);
+                await _context.SaveChangesAsync();
+            }
+
             string notificationHtml = "<div class='alert alert-success notification'>" + "Bình luận thành công!" + "</div>";
 
-            return Json(new { success = true, html = notificationHtml, message = "Bình luận thành công!" });
+            return Json(new { success = true, html = notificationHtml, message = "Bình luận thành công!", newCommentId = comment.CommentId });
         }
+
+        private string TruncateContent(string content, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(content)) return "";
+            content = content.Trim();
+            return content.Length <= maxLength ? content : content.Substring(0, maxLength) + "...";
+        }
+
 
     }
 }

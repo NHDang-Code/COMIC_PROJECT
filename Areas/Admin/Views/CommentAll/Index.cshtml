@@ -1,0 +1,78 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.ViewModels.CommentViewModel
+
+@{
+    int stt = 1;
+}
+
+<div class="table-container">
+    <div class="header-table">
+        <h1>@Localizer["CommentManagement"]</h1>
+        <div class="search-bar">
+            <form method="get">
+                <input type="text" name="search" value="@Model.SearchTerm" placeholder="@Localizer["Search"] ...">
+                <button type="submit" class="btn"><span class="material-icons-sharp">search</span></button>
+            </form>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>@Localizer["ID"]</th>
+                <th>@Localizer["User"]</th>
+                <th>@Localizer["ComicName"]</th>
+                <td>@Localizer["Content"]</td>
+                <td>@Localizer["Reply"]</td>
+                <th>@Localizer["Action"]</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model.Comments)
+            {
+                <tr>
+                    <td>@stt</td>                   
+                    <td>@item.User.UserName</td>
+                    <td style ="text-overflow: ellipsis; white-space: nowrap;">@(item.Comic?.ComicName ?? "N/A")</td>
+                    <td class="text-truncate" style="max-width: 150px;">@item.Content</td>
+                    <td>@(item.RepliedToUser?.UserName ?? "Không có")</td>
+                    <td>
+                        <form method="post" asp-action="Delete" asp-route-id="@item.CommentId" onsubmit="return confirm('Bạn có chắc muốn xóa?')">
+                            <button type="submit" class="btn btn-delete btn-sm"><span class="material-icons-sharp">delete_forever</span></button>
+                        </form>
+                    </td>
+                </tr>
+                stt++;
+            }
+        </tbody>
+    </table>
+
+</div>
+
+<div class="d-flex justify-content-center mt-2">
+    <nav aria-label="Page navigation">
+        <ul class="pagination">
+
+            @foreach (var p in Model.Pagination.PagesToDisplay)
+            {
+                if (p is int pageNum)
+                {
+                    <li class="page-item @(pageNum == Model.Pagination.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { search = Model.SearchTerm, page = pageNum })">@pageNum</a>
+                    </li>
+                }
+                else if (p is string dot && dot == "...")
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                }
+            }
+
+        </ul>
+    </nav>
+</div>
+
+

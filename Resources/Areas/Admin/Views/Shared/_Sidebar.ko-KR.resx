@@ -36,6 +36,9 @@
 	<data name="SettingsLanguage" xml:space="preserve">
       <value>언어 설정</value>
   </data>
+	<data name="CheckPayMet" xml:space="preserve">
+      <value>검열</value>
+  </data>
 	<data name="Logout" xml:space="preserve">
        <value>로그아웃</value> 
   </data>

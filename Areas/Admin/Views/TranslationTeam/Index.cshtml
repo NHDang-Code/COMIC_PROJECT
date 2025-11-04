@@ -37,9 +37,9 @@
                     <td class="max-text">@item.TeamName</td>
                     <td>@item.Members.Count</td>
                     <td>
-                        <a href="@Url.Action("Edit", "TranslationTeam", new { id = item.TeamId, area = "Admin" })" class="btn btn-edit">Sửa</a>
-                        <a href="@Url.Action("Details", "TranslationTeam", new { id = item.TeamId, area = "Admin" })" class="btn btn-details">Xem</a>
-                        <a href="@Url.Action("Delete", "TranslationTeam", new { id = item.TeamId, area = "Admin" })" class="btn btn-delete">Xóa</a>
+                        <a href="@Url.Action("Edit", "TranslationTeam", new { id = item.TeamId, area = "Admin" })" class="btn btn-edit"><span class="material-icons-sharp">edit</span></a>
+                        <a href="@Url.Action("Details", "TranslationTeam", new { id = item.TeamId, area = "Admin" })" class="btn btn-details"><span class="material-icons-sharp">remove_red_eye</span></a>
+                        <a href="@Url.Action("Delete", "TranslationTeam", new { id = item.TeamId, area = "Admin" })" class="btn btn-delete"><span class="material-icons-sharp">delete_forever</span></a>
                     </td>
                 </tr>
                 stt++;

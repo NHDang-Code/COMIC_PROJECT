@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="ComicManagement" xml:space="preserve">
+        <value>漫画管理</value> 
+    </data>
+	<data name="ID" xml:space="preserve">
+        <value>ID</value>
+    </data>
+	<data name="ComicImage" xml:space="preserve">
+        <value>图片</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>漫画名称</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>翻译组</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>国家</value>
+    </data>
+	<data name="Action" xml:space="preserve">
+        <value>操作</value>
+    </data>
+	<data name="Search" xml:space="preserve">
+        <value>搜索</value>
+    </data>
+	<data name="AllChapter" xml:space="preserve">
+        <value>章节总数</value>
+    </data>
+	<data name="AddNew" xml:space="preserve">
+        <value>新增</value>
+    </data>
+</root>

@@ -42,6 +42,12 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Data
 
         public DbSet<LikeModel> Likes { get; set; }
 
+        public DbSet<MomoPayModel> MomoPays { get; set; }
+
+        public DbSet<MomoCreateModel> MomoCreates { get; set; }
+
+        public DbSet<NotificationModel> Notifications { get; set; }
+
         public DbSet<PaymentHistoryModel> PaymentHistories { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -230,6 +236,19 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Data
                 .WithMany(c => c.Likes)
                 .HasForeignKey(f => f.ComicId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<MomoPayModel>()
+                .HasOne(mp => mp.User)
+                .WithMany(u => u.MomoPays)
+                .HasForeignKey(mp => mp.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<MomoCreateModel>()
+               .HasOne(p => p.User)
+               .WithMany(u => u.MomoCreates)
+               .HasForeignKey(p => p.UserId)
+               .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

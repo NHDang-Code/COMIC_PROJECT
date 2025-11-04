@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="ComicManagement" xml:space="preserve">
+        <value>Quản Lý Truyện Tranh</value> 
+    </data>
+	<data name="ID" xml:space="preserve">
+        <value>ID</value>
+    </data>
+	<data name="ComicImage" xml:space="preserve">
+        <value>Ảnh</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>Tên truyện</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>Nhóm dịch</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>Quốc gia</value>
+    </data>
+	<data name="Action" xml:space="preserve">
+        <value>Hành động</value>
+    </data>
+	<data name="Search" xml:space="preserve">
+        <value>Tìm Kiếm</value>
+    </data>
+	<data name="AllChapter" xml:space="preserve">
+        <value>Số chương</value>
+    </data>
+	<data name="AddNew" xml:space="preserve">
+        <value>Thêm mới</value>
+    </data>
+</root>

@@ -19,7 +19,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Models
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]
-        public decimal TotalEarnings { get; set; } = 0;// Tổng thu nhập
+        public decimal TotalEarnings { get; set; } = 0;
 
         public virtual ICollection<TeamMemberModel> Members { get; set; } = new List<TeamMemberModel>();
 

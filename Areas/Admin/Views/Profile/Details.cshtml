@@ -7,13 +7,17 @@
     int stt = 1;
 }
 
-<a href="@Url.Action("Index", "Profile", new { id = ViewData["UserId"] })" class="btn btn-secondary mt-2">@Localizer["Back"]</a>
-<div class="table-container">
+<a href="@Url.Action("Index", "Profile", new { id = ViewData["UserId"] })" class="btn btn-icon mt-2">
+    <span class="material-icons-sharp">
+        keyboard_backspace
+    </span>
+</a>
+<div class="table-container mt-0">
     <div class="header-table">
         <h1 class="max-text-title">@Localizer["Comic"]: @Model.Comic.ComicName</h1>
         <div class="search-bar">
             <form method="get">
-                <input type="text" name="search" value="@Model.ChapterSearchTerm" placeholder="@Localizer["Search"] ...">
+                <input type="text" name="searchTerm" value="@Model.ChapterSearchTerm" placeholder="@Localizer["Search"] ...">
                 <button type="submit" class="btn"><span class="material-icons-sharp">search</span></button>
             </form>
             <a asp-area="Admin" asp-controller="Chapter" asp-action="Create" asp-route-comicId="@Model.Comic.ComicId" class="btn btn-create">@Localizer["AddChapter"]</a>
@@ -41,10 +45,11 @@
                     <td>@item.Coin?.ToString("0,#")</td>
                     <td>@(item.IsPaid ? Localizer["No"] : Localizer["Yes"])</td>
                     <td>@item.CreatedAt?.ToString("dd/MM/yyyy")</td>                 
-                    <td>                     
-                        <a href="@Url.Action("Details", "Chapter", new { id = item.ChapterId, area = "Admin" })" class="btn btn-details">@Localizer["View"]</a>
-                        <a href="@Url.Action("Edit", "Chapter", new { id = item.ChapterId, area = "Admin" })" class="btn btn-edit">@Localizer["Edit"]</a>
-                        <a href="@Url.Action("Delete", "Chapter", new { id = item.ChapterId, area = "Admin" })" class="btn btn-delete">@Localizer["Delete"]</a>
+                    <td>
+                        
+                        <a href="@Url.Action("Edit", "Chapter", new { id = item.ChapterId, area = "Admin" })" class="btn btn-edit"><span class="material-icons-sharp">edit</span></a>
+                        <a href="@Url.Action("Details", "Chapter", new { id = item.ChapterId, area = "Admin" })" class="btn btn-details"><span class="material-icons-sharp">remove_red_eye</span></a>
+                        <a href="@Url.Action("Delete", "Chapter", new { id = item.ChapterId, area = "Admin" })" class="btn btn-delete"><span class="material-icons-sharp">delete_forever</span></a>
                     </td>
                 </tr>
                 stt++;

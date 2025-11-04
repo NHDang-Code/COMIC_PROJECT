@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="Dashboard" xml:space="preserve">
+        <value>대시보드</value>
+    </data>
+	<data name="Revenue" xml:space="preserve">
+        <value>수익</value>
+    </data>
+	<data name="Coin" xml:space="preserve">
+        <value>코인</value>
+    </data>
+	<data name="NextDay" xml:space="preserve">
+        <value>지금까지</value>
+    </data>
+	<data name="AllComic" xml:space="preserve">
+        <value>총 만화 수</value>
+    </data>
+	<data name="AllChapter" xml:space="preserve">
+        <value>총 챕터 수</value>
+    </data>
+	<data name="StatisticalChart" xml:space="preserve">
+        <value>통계 차트</value>
+    </data>
+	<data name="RecentlyLoaded" xml:space="preserve">
+        <value>최근 충전</value>
+    </data>
+	<data name="NewDay" xml:space="preserve">
+        <value>최근</value>
+    </data>
+	<data name="Analysis" xml:space="preserve">
+        <value>분석</value>
+    </data>
+	<data name="ChapterPurchaseAmount" xml:space="preserve">
+        <value>챕터 구매량</value>
+    </data>
+	<data name="FramePurchaseAmount" xml:space="preserve">
+        <value>프레임 구매량</value>
+    </data>
+	<data name="NewUser" xml:space="preserve">
+        <value>신규 사용자</value>
+    </data>
+	<data name="24h" xml:space="preserve">
+        <value>최근 24시간</value>
+    </data>
+	<data name="AddTran" xml:space="preserve">
+        <value>번역 그룹 추가</value>
+    </data>
+</root>

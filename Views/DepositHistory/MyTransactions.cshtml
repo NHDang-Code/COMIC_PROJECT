@@ -1,0 +1,54 @@
+﻿@model IEnumerable<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.MomoPayModel>
+
+@{
+    ViewData["Title"] = "Lịch sử nạp tiền MoMo";
+}
+
+<div class="home-tag mt-2">
+    <h1>
+        <div class="text_list_update">
+            <a href="">
+                <span class="material-icons-sharp icons-box">currency_exchange</span>
+                <span>LỊCH SỬ NẠP</span>
+            </a>
+        </div>
+
+    </h1>
+    <div class="sort">
+        <span class="material-icons-sharp">
+            verified
+        </span>
+    </div>
+</div>
+
+<div class="invoice-list">
+    @if (!Model.Any())
+    {
+        <div class="no-favorite">
+            <p>Bạn chưa có lịch sử nạp.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="invoice-item">
+                <div class="invoice-line"><strong>Số tiền:</strong> @item.AmountMomo.ToString("N0") VNĐ</div>
+                <div class="invoice-line"><strong>Nội dung:</strong> @item.TransferContent</div>
+                <div class="invoice-line"><strong>Ngày nạp:</strong> @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                <div class="invoice-line">
+                    <strong>Ngày duyệt:</strong>
+                    @(item.IsApproved ? item.ApprovedAt.ToString("dd/MM/yyyy HH:mm") : "Chưa duyệt")
+                </div>
+                <div class="invoice-line">
+                    <strong>Trạng thái:</strong>
+                    <span class="badge @(item.IsApproved ? "bg-success" : "bg-warning")">
+                        @(item.IsApproved ? "Đã duyệt" : "Chờ duyệt")
+                    </span>
+                </div>
+            </div>
+        }
+    }
+
+</div>
+

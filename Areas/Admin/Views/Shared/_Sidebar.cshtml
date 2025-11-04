@@ -1,5 +1,11 @@
-﻿@using Microsoft.AspNetCore.Mvc.Localization
+﻿@model Tuple<int, int>
+@using Microsoft.AspNetCore.Mvc.Localization
 @inject IViewLocalizer Localizer
+
+@{
+    int pendingMomoCount = Model.Item1;
+    int role = Model.Item2;
+}
 
 <div class="top">
     <div class="logo">
@@ -11,62 +17,87 @@
     </div>
 </div>
 <div class="sidebar-menu">
-    <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="active">
-        <span class="material-icons-sharp">grid_view</span>
-        <h3>@Localizer["Dashboard"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "Profile", new { area = "Admin" })">
-        <span class="material-icons-sharp">diversity_3</span>
-        <h3>@Localizer["Profile"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "Comic", new { area = "Admin" })">
-        <span class="material-icons-sharp">history_edu</span>
-        <h3>@Localizer["ManageComics"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "Genre", new { area = "Admin" })">
-        <span class="material-icons-sharp">category</span>
-        <h3>@Localizer["ManageGenres"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "Nation", new { area = "Admin" })">
-        <span class="material-icons-sharp">flag</span>
-        <h3>@Localizer["ManageNations"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "TranslationTeam", new { area = "Admin" })">
-        <span class="material-icons-sharp">toggle_on</span>
-        <h3>@Localizer["ManageTranslationTeams"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "Role", new { area = "Admin" })">
-        <span class="material-icons-sharp">verified_user</span>
-        <h3>@Localizer["ManageRoles"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "User", new { area = "Admin" })">
-        <span class="material-icons-sharp">group</span>
-        <h3>@Localizer["ManageUsers"]</h3>
-    </a>
-    <a href="#">
-        <span class="material-icons-sharp">comment</span>
-        <h3>@Localizer["ManageComments"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "Frame", new { area = "Admin" })">
-        <span class="material-icons-sharp">view_in_ar</span>
-        <h3>@Localizer["ManageFrames"]</h3>
-    </a>
-    <a href="@Url.Action("Index", "LevelType", new { area = "Admin" })">
-        <span class="material-icons-sharp">insights</span>
-        <h3>@Localizer["ManageLevels"]</h3>
-    </a>
-    <a href="@Url.Action("LanguageSettings", "Language", new { area = "Admin" })">
-        <span class="material-icons-sharp">g_translate</span>
-        <h3>@Localizer["SettingsLanguage"]</h3>
-    </a>
-
-    <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
-        <a href="javascript:void(0);" onclick="document.getElementById('logoutForm').submit();">
-            <span class="material-icons-sharp">logout</span>
-            <h3>@Localizer["Logout"]</h3>
+    @if (role == 2)
+    {
+        <a href="@Url.Action("Index", "Profile", new { area = "Admin" })">
+            <span class="material-icons-sharp">diversity_3</span>
+            <h3>@Localizer["Profile"]</h3>
         </a>
-    </form>
+        <a href="@Url.Action("LanguageSettings", "Language", new { area = "Admin" })">
+            <span class="material-icons-sharp">g_translate</span>
+            <h3>@Localizer["SettingsLanguage"]</h3>
+        </a>
+        <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+            <a href="javascript:void(0);" onclick="document.getElementById('logoutForm').submit();">
+                <span class="material-icons-sharp">logout</span>
+                <h3>@Localizer["Logout"]</h3>
+            </a>
+        </form>
+    }
+    else
+    {
+        <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="active">
+            <span class="material-icons-sharp">grid_view</span>
+            <h3>@Localizer["Dashboard"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "Profile", new { area = "Admin" })">
+            <span class="material-icons-sharp">diversity_3</span>
+            <h3>@Localizer["Profile"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "Comic", new { area = "Admin" })">
+            <span class="material-icons-sharp">history_edu</span>
+            <h3>@Localizer["ManageComics"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "Genre", new { area = "Admin" })">
+            <span class="material-icons-sharp">category</span>
+            <h3>@Localizer["ManageGenres"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "Nation", new { area = "Admin" })">
+            <span class="material-icons-sharp">flag</span>
+            <h3>@Localizer["ManageNations"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "TranslationTeam", new { area = "Admin" })">
+            <span class="material-icons-sharp">toggle_on</span>
+            <h3>@Localizer["ManageTranslationTeams"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "Role", new { area = "Admin" })">
+            <span class="material-icons-sharp">verified_user</span>
+            <h3>@Localizer["ManageRoles"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "User", new { area = "Admin" })">
+            <span class="material-icons-sharp">group</span>
+            <h3>@Localizer["ManageUsers"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "CommentAll", new { area = "Admin" })">
+            <span class="material-icons-sharp">comment</span>
+            <h3>@Localizer["ManageComments"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "Frame", new { area = "Admin" })">
+            <span class="material-icons-sharp">view_in_ar</span>
+            <h3>@Localizer["ManageFrames"]</h3>
+        </a>
+        <a href="@Url.Action("Index", "LevelType", new { area = "Admin" })">
+            <span class="material-icons-sharp">insights</span>
+            <h3>@Localizer["ManageLevels"]</h3>
+        </a>
+        <a href="@Url.Action("Pending", "CheckMomoPay", new { area = "Admin" })">
+            <span class="material-icons-sharp">account_balance</span>
+            <h3>@Localizer["CheckPayMet"]</h3>
+            @if (pendingMomoCount > 0)
+            {
+                <span class="message-count">@pendingMomoCount</span>
+            }
+        </a>
+        <a href="@Url.Action("LanguageSettings", "Language", new { area = "Admin" })">
+            <span class="material-icons-sharp">g_translate</span>
+            <h3>@Localizer["SettingsLanguage"]</h3>
+        </a>
 
-
-
+        <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+            <a href="javascript:void(0);" onclick="document.getElementById('logoutForm').submit();">
+                <span class="material-icons-sharp">logout</span>
+                <h3>@Localizer["Logout"]</h3>
+            </a>
+        </form>
+    }
 </div>

@@ -24,6 +24,15 @@
 	<data name="Search" xml:space="preserve">
         <value>搜索</value>
     </data>
+	<data name="Status" xml:space="preserve">
+        <value>状态</value>
+    </data>
+	<data name="Locked" xml:space="preserve">
+        <value>已被锁定</value>
+    </data>
+	<data name="Active" xml:space="preserve">
+        <value>正常</value>
+    </data>
 	<data name="AddNew" xml:space="preserve">
         <value>新增</value>
     </data>

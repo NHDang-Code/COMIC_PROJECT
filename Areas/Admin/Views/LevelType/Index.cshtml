@@ -32,9 +32,9 @@
                     <td>@stt</td>
                     <td class="max-text">@item.TypeName</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.LevelTypeId" class="btn btn-edit">Sửa</a>
-                        <a asp-action="Details" asp-route-id="@item.LevelTypeId" class="btn btn-details">Xem</a>
-                        <a asp-action="Delete" asp-route-id="@item.LevelTypeId" class="btn btn-delete">Xóa</a>
+                        <a asp-action="Edit" asp-route-id="@item.LevelTypeId" class="btn btn-edit"><span class="material-icons-sharp">edit</span></a>
+                        <a asp-action="Details" asp-route-id="@item.LevelTypeId" class="btn btn-details"><span class="material-icons-sharp">remove_red_eye</span></a>
+                        <a asp-action="Delete" asp-route-id="@item.LevelTypeId" class="btn btn-delete"><span class="material-icons-sharp">delete_forever</span></a>
                     </td>
                 </tr>
                 stt++;

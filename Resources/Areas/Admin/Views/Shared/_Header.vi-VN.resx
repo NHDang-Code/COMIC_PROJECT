@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="Hello" xml:space="preserve">
+      <value>Xin Chào</value>
+     </data>
+	<data name="Role" xml:space="preserve">
+       <value>Vai Trò</value> 
+    </data>
+</root>

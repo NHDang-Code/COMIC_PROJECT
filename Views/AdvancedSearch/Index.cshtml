@@ -1,0 +1,147 @@
+﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.ViewModels.ComicSearchViewModel
+@{
+    ViewData["Title"] = "Tìm kiếm nâng cao";
+}
+
+
+<div class="home-tag mt-2">
+    <h1>
+        <div class="text_list_update">
+            <a href="">
+                <span class="material-icons-sharp icons-box">all_inclusive</span>
+                <span>TÌM KIẾM TRUYỆN NÂNG CAO</span>
+            </a>
+        </div>
+    </h1>
+    <div class="sort">
+        <span class="material-icons-sharp">verified</span>
+    </div>
+</div>
+
+<form method="get" class="AdvancedSearch-form">
+    <div class="form-group">
+        <label>Tên truyện:</label>
+        <input type="text" name="keyword" value="@Model.Keyword" placeholder="Nhập tên truyện" />
+    </div>
+
+    <div class="form-group">
+        <label>Thể loại:</label>
+        <div class="genre-checkboxes">
+            @foreach (var genre in Model.AvailableGenres)
+            {
+                <label class="checkbox-item">
+                    <input type="checkbox" name="genres" value="@genre.GenreId"
+                    @(Model.Genres.Contains(genre.GenreId) ? "checked" : null) />
+                    @genre.GenreName
+                </label>
+            }
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group half">
+            <label>Quốc gia:</label>
+            <select name="nationId">
+                <option value="">-- Tất cả --</option>
+                @foreach (var nation in Model.AvailableNations)
+                {
+                    <option value="@nation.NationId" selected="@(Model.NationId == nation.NationId ? "selected" : null)">
+                        @nation.NationName
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group half">
+            <label>Trạng thái:</label>
+            <select name="status">
+                <option value="">-- Tất cả --</option>
+                <option value="Đang tiến hành" selected="@(Model.Status == "Đang tiến hành" ? "selected" : null)">Đang tiến hành</option>
+                <option value="Hoàn thành" selected="@(Model.Status == "Hoàn thành" ? "selected" : null)">Hoàn thành</option>
+            </select>
+        </div>
+
+        <div class="form-group half">
+            <label>Thời gian tạo:</label>
+            <select name="sortCreated">
+                <option value="">-- Mặc định --</option>
+                <option value="newest" selected="@(Model.SortCreated == "newest" ? "selected" : null)">Mới nhất</option>
+                <option value="oldest" selected="@(Model.SortCreated == "oldest" ? "selected" : null)">Cũ nhất</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="form-actions justify-content-center">
+        <button type="submit">Tìm kiếm</button>
+        <a href="#" onclick="resetForm(event)" class="reset-button">Reset</a>
+    </div>
+</form>
+
+
+<div class="home-tag mt-2">
+    <h1>
+        <div class="text_list_update">
+            <a href="">
+                <span class="material-icons-sharp icons-box">fingerprint</span>
+                <span>KẾT QUẢ</span>
+            </a>
+        </div>
+    </h1>
+    <div class="sort">
+        <span class="material-icons-sharp">verified</span>
+    </div>
+</div>
+
+
+@if (!Model.ComicsWithChapters.Any())
+{
+    <p class="text-xl-center">Không tìm thấy truyện phù hợp.</p>
+}
+else
+{
+    <div class="list_comic_update">
+        @foreach (var item in Model.ComicsWithChapters)
+        {
+            <div class="comic-card">
+                <div class="card">
+                    <a href="@Url.Action("Details", "Home", new { slug = item.Comic.Slug, id = item.Comic.ComicId })">
+                        <div class="image-container">
+                            <img src="@Url.Content("~/" + item.Comic.ComicImage)" alt="@item.Comic.ComicName" />
+                            <div class="overlay">@item.Comic.TimeAgo</div>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Comic.ComicName</h5>
+                        <div class="chapter-info">
+                            @if (item.LatestChapter != null)
+                            {
+                                <a href="@Url.Action("Index", "Chapter", new { id = item.LatestChapter.ChapterId })"
+                                   style="text-decoration: none; font-style: italic; color: #fff;">
+                                    <span>Chương: @item.LatestChapter.ChapterNumber</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <span>Không có chương</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<script>
+    function resetForm(e) {
+        e.preventDefault();
+        const form = document.querySelector('.AdvancedSearch-form');
+        form.querySelector('input[name="keyword"]').value = '';
+        form.querySelectorAll('input[name="genres"]').forEach(cb => cb.checked = false);
+        form.querySelector('select[name="nationId"]').value = '';
+        form.querySelector('select[name="status"]').value = '';
+        form.querySelector('select[name="sortCreated"]').value = '';
+        form.submit();
+    }
+</script>

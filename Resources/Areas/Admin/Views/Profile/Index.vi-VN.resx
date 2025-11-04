@@ -24,16 +24,31 @@
 	<data name="AddComic">
 		<value>Thêm Truyện</value>
 	</data>
+	<data name="SearchComic">
+		<value>Tìm kiếm truyện</value>
+	</data>
+	<data name="Author">
+		<value>Tác Giả </value>
+	</data>
+	<data name="ComicDescription">
+		<value>Mô Tả </value>
+	</data>
+	<data name="Day">
+		<value>Ngày Tạo</value>
+	</data>
 	<data name="View">
-		<value>Xem</value>
+		<value>Lượt Xem</value>
 	</data>
-	<data name="Edit">
-		<value>Sửa</value>
+	<data name="Action">
+		<value>Trạng Thái</value>
 	</data>
-	<data name="Delete">
-		<value>Xóa</value>
+	<data name="Nation">
+		<value>Quốc Gia</value>
 	</data>
 	<data name="NoComic">
 		<value>Bạn chưa đăng tải truyện nào.</value>
+	</data>
+	<data name="ViewChapter">
+		<value>Xem Chương Truyện</value>
 	</data>
 </root>

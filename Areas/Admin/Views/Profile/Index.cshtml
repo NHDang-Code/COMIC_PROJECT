@@ -1,79 +1,112 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @inject IViewLocalizer Localizer
-
 @model K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel
 
-<div class="table-container" style="margin-top: 1rem">
-    <div class="profile-container" style="background: var(--color-white); border-radius: 10px; overflow: hidden; font-family: sans-serif;">
+@{
+    ViewData["Title"] = "Trang Cá Nhân";
+    var comics = ViewBag.TeamComics as List<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.ComicModel>;
+    var paginate = ViewBag.Paginate as K21CNT2_NguyenHaiDang_2110900067_DATN.Models.Paginate;
+    string search = ViewBag.Search as string;
+}
 
-        <!-- PHẦN HEADER: Cover + Avatar + Info -->
-        <div style="position: relative; height: 280px;border-bottom: 1px solid var(--color-dark)">
-            <!-- Ảnh bìa -->
-            <img src="@Url.Content("~/" + Model.CoverUserImage)" alt="Cover"
-                 style="width: 100%; height: 100%; object-fit: cover;">
-
-            <!-- Overlay chứa avatar và thông tin -->
-            <div style="position: absolute; bottom: 0; left: 0; display: flex; align-items: center; background-color: var(--color-white); padding: 15px 20px; border-top-right-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
-                <!-- Avatar -->
-                <img src="@Url.Content("~/" + Model.UserImage)" alt="Avatar"
-                     style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
-
-                <!-- Thông tin người dùng -->
-                <div style="margin-left: 20px;">
-                    <h2 style="margin: 0 0 5px 0;">@Model.UserName</h2>
-                    @if (Model.Members != null && Model.Members.Any(m => m.TranslationTeam != null))
+<div class="profile-user-container">
+    <div class="profile-user-team">
+        <img src="@Url.Content("~/" + Model.CoverUserImage)" class="profile-user-cover" alt="Cover" />
+        <div class="profile-user-info">
+            <img src="@Url.Content("~/" + Model.UserImage)" class="profile-user-avatar" alt="Avatar" />
+            <div class="profile-user-detail">
+                <h2>@Model.UserName</h2>
+                <p>
+                    @Localizer["TranslationTeam"]
+                    @foreach (var member in Model.Members.Where(m => m.TranslationTeam != null))
                     {
-                        <p style="margin: 2px 0;">
-                            @Localizer["TranslationTeam"]
-                            @foreach (var member in Model.Members.Where(m => m.TranslationTeam != null))
-                            {
-                                @member.TranslationTeam.TeamName
-                            }
-                        </p>
+                        @member.TranslationTeam.TeamName
                     }
-                    else
-                    {
-                        <p style="margin: 2px 0;">@Localizer["NoTranslationTeam"]</p>
-                    }
-                    <p style="margin: 2px 0;">@Localizer["Role"] @Model.Role?.RoleName</p>
-                    <p style="margin: 2px 0;">@Localizer["Points"] <strong>@Model.Points</strong> | @Localizer["Coin"] <strong>@Model.Coin.ToString("N0")</strong></p>
-                    <p style="margin: 2px 0;">@Localizer["Email"] @Model.UserEmail</p>
-                </div>
+                </p>
+                <p>@Localizer["Role"] @Model.Role?.RoleName</p>
+                <p>
+                    @Localizer["Points"] <strong>@Model.Points.ToString("0,#")</strong> |
+                    @Localizer["Coin"] <strong>@Model.Coin.ToString("N0")</strong>
+                </p>
+                <p>@Localizer["Email"] @Model.UserEmail</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN TRUYỆN -->
+    <div class="profile-user-comic">
+        <div class="profile-user-comic-header">
+            <!-- DÒNG TIÊU ĐỀ -->
+            <h2 class="profile-user-comic-title">
+                @Localizer["UploadedComics"] (@(paginate?.TotalItems ?? comics?.Count ?? 0))
+            </h2>
+
+            <!-- DÒNG FORM + NÚT -->
+            <div class="profile-user-comic-header-controls">
+                <form method="get" asp-action="Index" class="profile-user-comic-search-form">
+                    <input name="search" value="@search" id="comic-search-box"
+                           class="form-control profile-user-comic-search-input"
+                           placeholder="@Localizer["SearchComic"]..." autocomplete="off" />
+                    <input type="hidden" name="page" value="1" />
+                    <button type="submit" class="btn btn-primary"><span class="material-icons-sharp">search</span></button>
+                    <div id="search-suggestions" class="profile-user-comic-suggestions"></div>
+                </form>
+
+                <a href="@Url.Action("AddComic", "Profile", new { area = "Admin", teamId = ViewBag.TeamId })"
+                   class="btn btn-success profile-user-comic-add-button">@Localizer["AddComic"]</a>
             </div>
         </div>
 
-        @if (ViewBag.TeamComics != null && ((List<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.ComicModel>)ViewBag.TeamComics).Any())
+
+        @if (comics != null && comics.Any())
         {
-            var comics = (List<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.ComicModel>)ViewBag.TeamComics;
-
-            <div class="d-flex justify-content-between align-items-center" style="margin-top: 15px;">
-                <h2 class="mb-0">@Localizer["UploadedComics"] (@comics.Count)</h2>
-                <a href="@Url.Action("AddComic", "Profile", new { area = "Admin", teamId = ViewBag.TeamId })" class="btn btn-success p-2">@Localizer["AddComic"]</a>
-            </div>
-
-            <div class="comic-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 10px;row-gap:1rem">
+            <div class="profile-user-comic-list">
                 @foreach (var comic in comics)
                 {
-                    <div style="background: var(--color-white); border-radius: 12px; overflow: hidden; transition: box-shadow 0.3s ease; display: flex; flex-direction: column; align-items: center;">
-
-                        <!-- Ảnh truyện -->
-                        <div style="width: 200px; height: 250px; margin-top: 15px; overflow: hidden; border-radius: 10px;">
-                            <img src="@Url.Content("~/" + comic.ComicImage)" alt="@comic.ComicName"
-                                 style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="profile-user-comic-item">
+                        <div class="profile-user-comic-thumb">
+                            <img src="@Url.Content("~/" + comic.ComicImage)" alt="@comic.ComicName" />
                         </div>
+                        <h5 title="@comic.ComicName">@comic.ComicName</h5>
+                        <div class="profile-user-comic-actions">
+                            <a href="@Url.Action("EditComic", "Profile", new { id = comic.ComicId, area = "Admin" })" class="btn btn-sm btn-edit">
+                                <span class="material-icons-sharp">edit</span>
+                            </a>
+                            <a href="#" class="btn btn-sm btn-details" onclick="showOverlay(@comic.ComicId); return false;">
+                                <span class="material-icons-sharp">remove_red_eye</span>
+                            </a>
+                            <a href="@Url.Action("Delete", "Profile", new { id = comic.ComicId, area = "Admin" })" class="btn btn-sm btn-delete">
+                                <span class="material-icons-sharp">delete_forever</span>
+                            </a>
+                        </div>
+                    </div>
 
-                        <!-- Tên truyện -->
-                        <h5 title="@comic.ComicName"
-                            style="margin: 15px 10px 8px; font-size: 1.05rem; font-weight: 500;
-                           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90%;">
-                            @comic.ComicName
-                        </h5>
-
-                        <!-- Nút chức năng -->
-                        <div style="display: flex; justify-content: center; gap: 8px; padding: 10px 0 15px;">
-                            <a href="@Url.Action("Details", "Profile", new { id = comic.ComicId, area = "Admin" })" class="btn btn-sm btn-details">@Localizer["View"]</a>
-                            <a href="@Url.Action("EditComic", "Profile", new { id = comic.ComicId, area = "Admin" })" class="btn btn-sm btn-edit">@Localizer["Edit"]</a>
-                            <a href="@Url.Action("Delete", "Profile", new { id = comic.ComicId, area = "Admin" })" class="btn btn-sm btn-delete">@Localizer["Delete"]</a>
+                    <!-- OVERLAY CHI TIẾT -->
+                    <div class="comic-detail-overlay" id="overlay-@comic.ComicId">
+                        <div class="comic-detail-content">
+                            <button onclick="hideOverlay(@comic.ComicId)" class="btn-close">✖</button>
+                            <h2>@comic.ComicName</h2>
+                            <img src="@Url.Content("~/" + comic.ComicImage)" alt="@comic.ComicName"
+                                 style="width: 200px; height:250px; object-fit:cover; border-radius: 10px; margin: 15px auto; display: block;" />
+                            <p><strong>@Localizer["Author"]:</strong> @comic.ComicAuthor</p>
+                            <p><strong>@Localizer["ComicDescription"]:</strong> @comic.ComicDescription</p>
+                            <p><strong>@Localizer["Day"]:</strong> @comic.CreatedDate.ToString("dd/MM/yyyy")</p>
+                            <p><strong>@Localizer["View"]:</strong> @comic.Views.ToString("N0")</p>
+                            <p><strong>@Localizer["Action"]:</strong> @comic.Status</p>
+                            @if (comic.TranslationTeam != null)
+                            {
+                                <p><strong>@Localizer["TranslationTeam"]:</strong> @comic.TranslationTeam.TeamName</p>
+                            }
+                            @if (comic.Nation != null)
+                            {
+                                <p><strong>@Localizer["Nation"]:</strong> @comic.Nation.NationName</p>
+                            }
+                            <div style="text-align: center; margin-top: 20px;">
+                                <a href="@Url.Action("Details", "Profile", new { id = comic.ComicId, area = "Admin" })"
+                                   class="btn btn-details p-3" style="background: #d7be00; color: white;">
+                                    @Localizer["ViewChapter"]
+                                </a>
+                            </div>
                         </div>
                     </div>
                 }
@@ -81,9 +114,76 @@
         }
         else
         {
-            <p style="text-align:center">@Localizer["NoComic"]</p>
+            <p class="text-center mt-4">@Localizer["NoComic"]</p>
         }
 
+        <!-- PHÂN TRANG -->
+        @if (paginate != null && paginate.TotalPages > 1)
+        {
+            <nav class="profile-user-comic-pagination">
+                <ul class="pagination justify-content-center">
+                    @for (int i = paginate.StartPage; i <= paginate.EndPage; i++)
+                    {
+                        <li class="page-item @(paginate.CurrentPage == i ? "active" : "")">
+                            <a class="page-link" href="@Url.Action("Index", "Profile", new { area = "Admin", page = i, search = search })">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
     </div>
 </div>
 
+@section Scripts {>
+    <script>
+        const searchBox = document.getElementById("comic-search-box");
+        const suggestionBox = document.getElementById("search-suggestions");
+
+        searchBox.addEventListener("input", () => {
+            const query = searchBox.value.trim();
+
+            if (query.length < 2) {
+                suggestionBox.style.display = "none";
+                return;
+            }
+
+            fetch(`/Admin/Profile/SuggestComic?term=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(data => {
+                    suggestionBox.innerHTML = "";
+                    if (data.success && data.data.length > 0) {
+                        data.data.forEach(name => {
+                            const item = document.createElement("div");
+                            item.textContent = name;
+                            item.className = "suggestion-item";
+                            item.style.padding = "5px 10px";
+                            item.style.cursor = "pointer";
+                            item.addEventListener("click", () => {
+                                searchBox.value = name;
+                                suggestionBox.style.display = "none";
+                            });
+                            suggestionBox.appendChild(item);
+                        });
+                        suggestionBox.style.display = "block";
+                    } else {
+                        suggestionBox.style.display = "none";
+                    }
+                });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!searchBox.contains(e.target) && !suggestionBox.contains(e.target)) {
+                suggestionBox.style.display = "none";
+            }
+        });
+
+        function showOverlay(id) {
+            document.getElementById('overlay-' + id).style.display = 'flex';
+        }
+
+        function hideOverlay(id) {
+            document.getElementById('overlay-' + id).style.display = 'none';
+        }
+    </script>
+
+}

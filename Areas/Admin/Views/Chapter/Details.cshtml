@@ -8,13 +8,17 @@
 @{
     var images = ViewData["ChapterImages"] as List<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.ChapterImageModel>;
 }
-
-<div class="table-container">
+<a href="@Url.Action("Details", "Profile", new { id = ViewData["ComicId"] })" class="btn btn-icon mt-2">
+    <span class="material-icons-sharp">
+        keyboard_backspace
+    </span>
+</a>
+<div class="table-container mt-0">
     <div class="header-table">
-        <h1 class="max-text" style="max-width: 400px">@Localizer["ChapterNumber"]@Model.ChapterNumber, @Localizer["ComicName"]@Model.Comic.ComicName</h1>
+        <h1 class="max-text" style="max-width: 400px">@Localizer["ChapterNumber"]@Model.ChapterNumber. @Localizer["ComicName"]@Model.Comic.ComicName</h1>
         <div class="search-bar">          
             <a href="@Url.Action("Create", "ChapterImage", new { chapterId = Model.ChapterId })" class="btn btn-create p-2">@Localizer["AddChapter"]</a>
-            <a href="@Url.Action("Details", "Profile", new { id = ViewData["ComicId"] })" class="btn btn-secondary">@Localizer["Back"]</a>
+            
         </div>
     </div>
     @if (images != null && images.Count > 0)
@@ -42,13 +46,13 @@
                             </div>
                         </td>
                         <td class="text-center">
-                            <a href="@Url.Action("Edit", "ChapterImage", new { id = item.ImageId })" class="btn btn-warning btn-sm">
-                               @Localizer["View"]
+                            <a href="@Url.Action("Edit", "ChapterImage", new { id = item.ImageId })" class="btn btn-edit btn-sm">
+                                <span class="material-icons-sharp">edit</span>
                             </a>
                             <form asp-action="Delete" asp-controller="ChapterImage" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa?');">
                                 <input type="hidden" name="id" value="@item.ImageId" />
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                   @Localizer["Delete"]
+                                <button type="submit" class="btn btn-delete btn-sm">
+                                    <span class="material-icons-sharp">delete_forever</span>
                                 </button>
                             </form>
                         </td>

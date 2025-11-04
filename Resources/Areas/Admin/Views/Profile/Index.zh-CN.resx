@@ -24,16 +24,31 @@
 	<data name="AddComic">
 		<value>添加漫画</value>
 	</data>
+	<data name="SearchComic">
+		<value>搜索故事</value>
+	</data>
+	<data name="Author">
+		<value>作者</value>
+	</data>
+	<data name="ComicDescription">
+		<value>描述</value>
+	</data>
+	<data name="Day">
+		<value>创建日期</value>
+	</data>
 	<data name="View">
-		<value>查看</value>
+		<value>看</value>
 	</data>
-	<data name="Edit">
-		<value>编辑</value>
+	<data name="Action">
+		<value>地位</value>
 	</data>
-	<data name="Delete">
-		<value>删除</value>
+	<data name="Nation">
+		<value>国家</value>
 	</data>
 	<data name="NoComic">
-		<value>还没有上传任何漫画。</value>
+		<value>还没有上传任何漫画</value>
+	</data>
+	<data name="ViewChapter">
+		<value>参见故事章节</value>
 	</data>
 </root>

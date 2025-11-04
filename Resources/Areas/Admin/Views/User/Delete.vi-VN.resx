@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="DeleteUser">
+		<value>Xóa Người Dùng</value>
+	</data>
+	<data name="Management">
+		<value>Bạn có chắc muốn xóa người dùng:</value>
+	</data>
+	<data name="No">
+		<value>không ?</value>
+	</data>
+	<data name="UserName">
+		<value>Tên Người Dùng</value>
+	</data>
+	<data name="Email">
+		<value>Email</value>
+	</data>
+	<data name="Delete" xml:space="preserve">
+        <value>Xóa Người Dùng</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>Quay Lại</value>
+    </data>
+</root>

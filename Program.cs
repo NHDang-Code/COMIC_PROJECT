@@ -1,10 +1,14 @@
 using K21CNT2_NguyenHaiDang_2110900067_DATN.Data;
+using K21CNT2_NguyenHaiDang_2110900067_DATN.Hubs;
+using K21CNT2_NguyenHaiDang_2110900067_DATN.Models;
 using K21CNT2_NguyenHaiDang_2110900067_DATN.Service;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using System.Globalization;
+
+
 
 namespace K21CNT2_NguyenHaiDang_2110900067_DATN
 {
@@ -13,6 +17,9 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.Configure<EmailSettings>(
+                builder.Configuration.GetSection("EmailSettings"));
 
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
@@ -32,7 +39,14 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
 
             builder.Services.AddScoped<IUserFrameService, UserFrameService>();
 
-            builder.Services.AddAuthentication(options =>{
+            builder.Services.AddHostedService<MomoCleanupService>();
+
+            builder.Services.AddHttpClient();
+
+            builder.Services.AddHttpContextAccessor();
+
+            builder.Services.AddAuthentication(options =>
+            {
                 options.DefaultScheme = "UserScheme";
             })
             .AddCookie("AdminScheme", options =>
@@ -59,8 +73,8 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
                 options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
                 options.SlidingExpiration = true;
             });
-
-
+            
+            builder.Services.AddSignalR();
             builder.Services.AddAuthorization();
           
             builder.Services.AddControllersWithViews()
@@ -121,6 +135,12 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
             );
 
             app.MapControllerRoute(
+                name: "custom_comic_all",
+                pattern: "tat-ca-truyen",
+                defaults: new { controller = "ComicAll", action = "Index" }
+            );
+
+            app.MapControllerRoute(
                 name: "comic_details",
                 pattern: "truyen-tranh/{slug}-{id}",
                 defaults: new { controller = "Home", action = "Details" }
@@ -156,6 +176,69 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
                 pattern: "dang-ky",
                 defaults: new { controller = "Account", action = "Register" }
             );
+
+            app.MapControllerRoute(
+                name: "custom_favorite_index",
+                pattern: "theo-doi",
+                defaults: new { controller = "Favorite", action = "Index" }
+            );
+
+            app.MapControllerRoute(
+                name: "custom_user_profile_index",
+                pattern: "trang-ca-nhan",
+                defaults: new { controller = "ProfileUser", action = "Index" }
+            );
+
+            app.MapControllerRoute(
+                name: "custom_history_comic_index",
+                pattern: "lich-su-doc",
+                defaults: new { controller = "History", action = "Index" }
+            );
+
+            app.MapControllerRoute(
+                name: "custom_deposit_history",
+                pattern: "lich-su-nap",
+                defaults: new { controller = "DepositHistory", action = "MyTransactions" }
+            );
+
+            app.MapControllerRoute(
+                name: "custom_momopay_index",
+                pattern: "nap-tien",
+                defaults: new { controller = "MomoPay", action = "Index" }
+            );
+
+
+            app.MapControllerRoute(
+                name: "custom_top_poinst_coin_index",
+                pattern: "bang-xep-hang-nguoi-dung",
+                defaults: new { controller = "TopUsers", action = "Index" }
+            );
+
+            
+
+            app.MapControllerRoute(
+               name: "custom_profile_changepassword",
+               pattern: "trang-ca-nhan/doi-mat-khau",
+               defaults: new { controller = "ProfileUser", action = "ChangePassword" }
+            );
+
+            app.MapControllerRoute(
+                 name: "custom_account_forgotpassword",
+                 pattern: "tai-khoan/quen-mat-khau",
+                 defaults: new { controller = "Account", action = "ForgotPassword" }
+            );
+
+            app.MapControllerRoute(
+                 name: "custom_account_resetpassword",
+                 pattern: "tai-khoan/cap-nhat-mat-khau",
+                 defaults: new { controller = "Account", action = "ResetPassword" }
+            );
+
+            app.MapControllerRoute(
+               name: "custom_byauthor_index",
+               pattern: "tac-gia",
+               defaults: new { controller = "Home", action = "ByAuthor" }
+           );
 
             //route cho areas/admin
             app.MapControllerRoute(
@@ -434,7 +517,17 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
                 defaults: new { area = "Admin", controller = "Account", action = "Login" }
             );
 
-           
+            app.MapControllerRoute(
+                 name: "custom_checkmomopay_pending",
+                 pattern: "admin/danh-sach-nap-tien-cho-duyet",
+                 defaults: new { area = "Admin", controller = "CheckMomoPay", action = "Pending" }
+             );
+
+            app.MapControllerRoute(
+                 name: "custom_commentall_index",
+                 pattern: "admin/danh-sach-binh-luan",
+                 defaults: new { area = "Admin", controller = "CommentAll", action = "Index" }
+             );
 
             app.MapControllerRoute(
               name: "Areas",
@@ -443,6 +536,8 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.MapHub<NotificationHub>("/notificationHub");
 
             app.Run();
         }

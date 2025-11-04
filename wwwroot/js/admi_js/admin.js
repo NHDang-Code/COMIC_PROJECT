@@ -105,62 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //============================================ demo biểu đồ
-document.addEventListener("DOMContentLoaded", function () {
-    var options = {
-        series: [
-            {
-                name: "Doanh thu",
-                data: [2500000, 3000000, 2700000, 2900000, 3100000, 3200000, 3300000],
-            },
-            {
-                name: "Chi phí",
-                data: [2800000, 2500000, 2600000, 2400000, 2700000, 2800000, 2900000],
-            },
-            {
-                name: "Thu nhập",
-                data: [5000000, 5200000, 5100000, 5300000, 5500000, 5600000, 5700000],
-            },
-        ],
-        chart: {
-            type: "bar",
-            height: 350,
 
-        },
-        plotOptions: {
-            bar: {
-                horizontal: false,
-                columnWidth: "55%",
-            },
-        },
-        dataLabels: {
-            enabled: false,
-        },
-        stroke: {
-            show: true,
-            width: 2,
-        },
-        xaxis: {
-            categories: ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "CN"],
-        },
-        yaxis: {
-            labels: {
-                formatter: function (val) {
-                    return val.toLocaleString("vi-VN") + " vnd";
-                },
-            },
-        },
-        tooltip: {
-            y: {
-                formatter: function (val) {
-                    return val.toLocaleString("vi-VN") + " vnd";
-                },
-            },
-        },
-    };
-
-    var chart = new ApexCharts(document.querySelector("#chart"), options);
-    chart.render();
-});
 
 
 // ============================ Xem trước ảnh
@@ -204,7 +149,7 @@ document.querySelectorAll(".update-image-btn").forEach(button => {
                 .then(data => {
                     if (data.success) {
                         alert(data.message);
-                        location.reload(); // 🔄 Reload trang để cập nhật ảnh
+                        location.reload();
                     } else {
                         alert("Cập nhật ảnh thất bại!");
                     }
@@ -233,7 +178,7 @@ document.querySelectorAll(".delete-image-btn").forEach(button => {
             .then(data => {
                 if (data.success) {
                     alert(data.message);
-                    location.reload(); // 🔄 Reload trang để cập nhật danh sách ảnh
+                    location.reload();
                 } else {
                     alert("Xóa ảnh thất bại!");
                 }

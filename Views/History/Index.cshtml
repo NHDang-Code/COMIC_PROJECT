@@ -1,0 +1,68 @@
+﻿@model IEnumerable<K21CNT2_NguyenHaiDang_2110900067_DATN.ViewModels.LastReadViewModel>
+
+
+@{
+    ViewData["Title"] = "Lịch Sử Đọc ";
+}
+
+<div class="home-tag mt-2">
+    <h1>
+        <div class="text_list_update">
+            <a href="">
+                <span class="material-icons-sharp icons-box">restore</span>
+                <span>LỊCH SỬ ĐỌC</span>
+            </a>
+        </div>
+
+    </h1>
+    <div class="sort">
+        <span class="material-icons-sharp">
+            verified
+        </span>
+    </div>
+</div>
+<div class="list_comic_update">
+    @if (!Model.Any())
+    {
+        <div class="no-favorite">
+            <p>Bạn không có lịch sử đọc.</p>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div id="comic-@item.Comic.ComicId" class="comic-card">
+                <div class="card">
+                    <button class="delete-history" data-id="@item.Comic.ComicId">
+                        <span class="material-icons-sharp">
+                            highlight_off
+                        </span>
+                    </button>
+                    <a href="@Url.Action("Details", "Home", new {slug = item.Comic.Slug, id = item.Comic.ComicId })">
+                        <div class="image-container">
+                            <img src="@Url.Content("~/" + item.Comic.ComicImage)" alt="@item.Comic.ComicName">
+                            <div class="overlay">@item.Comic.TimeAgo</div>
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Comic.ComicName</h5>
+                        <div class="chapter-info">
+                            @if (item.LatestChapter != null)
+                            {
+                                <a href="@Url.Action("Index", "Chapter", new { id = item.LatestChapter.ChapterId, scrollY = item.ScrollY })" style="text-decoration: none; font-style: italic;color:#fff">
+                                    <span>Đọc tiếp chương: @item.LatestChapter.ChapterNumber</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <span>Không có chương</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        }
+    }
+</div>

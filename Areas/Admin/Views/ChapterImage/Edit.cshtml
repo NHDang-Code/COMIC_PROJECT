@@ -6,16 +6,15 @@
 @{
     var imageUrls = ViewBag.ImageUrls as List<string>;
 }
-
+<a href="@Url.Action("Details", "Chapter", new { id = Model.ChapterId })" class="btn btn-icon">
+    <span class="material-icons-sharp">
+        keyboard_backspace
+    </span>
+</a>
 <div class="table-container">
     <form asp-action="Edit" method="post" enctype="multipart/form-data">
         <input type="hidden" asp-for="ImageId" />
-
-        <!-- 🔸 PHẦN 1: DANH SÁCH ẢNH HIỆN TẠI -->
         <div class="mb-3">
-            <a href="@Url.Action("Details", "Chapter", new { id = Model.ChapterId })" class="btn btn-secondary">
-                @Localizer["Back"]
-            </a>
             <div class="row-image">
                 @if (imageUrls != null && imageUrls.Count > 0)
                 {
@@ -23,33 +22,20 @@
                     @foreach (var imgUrl in imageUrls)
                     {
                         <div class="col-md-3 text-center image-container" id="image-container-@imgUrl.GetHashCode()">
-
-                            <!-- Hiển thị số thứ tự -->
                             <div class="image-index">@Localizer["Image"] #@index</div>
-
-                            <!-- Checkbox xóa nhiều -->
                             <input type="checkbox" class="delete-checkbox" data-id="@Model.ImageId" data-url="@imgUrl" />
-
-                            <!-- Hiển thị ảnh -->
                             <img src="@imgUrl" alt="Ảnh chương" class="img-thumbnail" />
-
-                            <!-- Nút Xóa -->
-                            <!-- Nút Xóa & Cập nhật nằm ngang nhau -->
-                            <div class="button-group-image">
-                                <button type="button" class="btn btn-danger btn-sm delete-image-btn"
-                                        data-id="@Model.ImageId" data-old="@imgUrl">
-                                    @Localizer["Delete"]
-                                </button>
+                            <div class="button-group-image">                              
                                 <input type="file" class="form-control mt-2 update-image-input" data-old="@imgUrl" style="display: none;" />
-
-                                <button type="button" class="btn btn-warning btn-sm update-image-btn"
+                                <button type="button" class="btn btn-edit btn-sm update-image-btn"
                                         data-id="@Model.ImageId" data-old="@imgUrl">
-                                    @Localizer["Update"]
+                                    <span class="material-icons-sharp">edit</span>
+                                </button>
+                                <button type="button" class="btn btn-delete btn-sm delete-image-btn"
+                                        data-id="@Model.ImageId" data-old="@imgUrl">
+                                    <span class="material-icons-sharp">delete_forever</span>
                                 </button>
                             </div>
-
-                            <!-- Chọn ảnh mới để thay thế -->
-
                         </div>
                         index++;
                     }
@@ -60,36 +46,26 @@
                 }
             </div>
         </div>
-
-        <!-- 🔸 PHẦN 2: TẢI LÊN ẢNH MỚI -->
         <div class="mb-3 text-center">
             <label class="form-label">@Localizer["CreateImage"]</label>
-
-            <!-- Ô rỗng để xem trước ảnh tải lên -->
             <div class="preview-container mx-auto" id="imagePreview">@Localizer["NoImage"]</div>
-
             <input type="file" name="newImages" multiple class="form-control mx-auto" id="uploadImage" style="width: 300px;" />
         </div>
-
-        <!-- 🔸 PHẦN 3: CÁC NÚT HÀNH ĐỘNG -->
         <div class="action-buttons-image">
-            <button type="submit" class="btn btn-primary">@Localizer["Update"]</button>
-        
-            <button type="button" class="btn btn-danger" id="deleteSelectedImages">
-                @Localizer["DeleteSelected"]
+            <button type="submit" class="btn btn-edit"><span class="material-icons-sharp">edit</span></button>
+            <button type="button" class="btn btn-delete" id="deleteSelectedImages">
+                <span class="material-icons-sharp">delete_forever</span>
             </button>
             <a href="@Url.Action("Details", "Chapter", new { id = Model.ChapterId })" class="btn btn-secondary">
-                @Localizer["Back"]
+                <span class="material-icons-sharp">
+                    keyboard_backspace
+                </span>
             </a>
         </div>
     </form>
-
-    <!-- 🔸 PHẦN 4: FORM ẨN XÓA ẢNH -->
     <form id="deleteImageForm" asp-action="DeleteImage" method="post">
         <input type="hidden" name="id" id="deleteImageId" />
         <input type="hidden" name="imageUrl" id="deleteImageUrl" />
     </form>
-
-    <!-- 🔸 PHẦN 5: NÚT CUỘN LÊN -->
     <button id="backToTop" title="Lên đầu trang">↑</button>
 </div>

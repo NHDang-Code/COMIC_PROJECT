@@ -134,6 +134,15 @@
                     </span>
                 </a>
             }
+
+            <a href="javascript:void(0)"
+               id="chapter-follow-btn"
+               class="chapter-follow @(ViewBag.IsFollowed ? "followed" : "")"
+               onclick="toggleFollow(@Model.Comic.ComicId, event)">
+                <span class="material-icons-sharp">favorite</span>
+            </a>
+
+
         </div>
     </div>
     <div class="settings-menu">
@@ -148,11 +157,11 @@
                     keyboard_arrow_up
                 </span>
             </a>
-            <a href="#" class="settings-item error-btn">
+            @* <a href="#" class="settings-item error-btn">
                 <span class="material-icons-sharp">
                     report_problem
                 </span>
-            </a>
+            </a> *@
             <a href="@Url.Action("Details", "Home", new { id = Model.Comic.ComicId })" class="settings-item home-btn">
                 <span class="material-icons-sharp">
                     style
@@ -162,4 +171,74 @@
 
     </div>
 </div>
+
+<script>
+    let debounceTimeout;
+    let isContinuing = false;
+
+    window.addEventListener('load', function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const scrollYParam = urlParams.get('scrollY');
+
+        if (scrollYParam) {
+            isContinuing = true;
+            scrollToSavedPosition(scrollYParam);
+        } else {
+            saveScrollPosition();
+        }
+    });
+
+    function scrollToSavedPosition(scrollYParam) {
+        const savedScrollY = parseInt(scrollYParam) || 0;
+        setTimeout(() => {
+            window.scrollTo(0, savedScrollY);
+        }, 100);
+    }
+
+    function saveScrollPosition() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+        const chapterId = @Model.ChapterId;
+
+        fetch(`/Chapter/SaveScrollPosition?chapterId=${chapterId}&scrollY=${scrollY}`, {
+            method: 'POST'
+        });
+    }
+
+    window.addEventListener('scroll', function () {
+        clearTimeout(debounceTimeout);
+        debounceTimeout = setTimeout(function () {
+            saveScrollPosition();
+        }, 300);
+    });
+
+    // ✅ Hàm xử lý theo dõi
+    function toggleFollow(comicId, event) {
+        if (event) event.preventDefault();
+
+        $.ajax({
+            url: '/Home/Follow',
+            type: 'POST',
+            data: { comicId: comicId },
+            success: function () {
+                const btn = $("#chapter-follow-btn");
+
+                if (btn.hasClass("followed")) {
+                    btn.removeClass("followed");
+                    toastr.info("Đã bỏ theo dõi truyện.");
+                } else {
+                    btn.addClass("followed");
+                    toastr.success("Bạn đã theo dõi truyện.");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    toastr.warning("Bạn hãy đăng nhập để dùng chức năng.");
+                } else {
+                    toastr.error("Đã xảy ra lỗi. Vui lòng thử lại sau.");
+                }
+            }
+        });
+    }
+</script>
+
 

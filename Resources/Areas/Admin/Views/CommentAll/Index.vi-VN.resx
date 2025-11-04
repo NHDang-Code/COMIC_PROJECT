@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="CommentManagement" xml:space="preserve">
+        <value>Quản Lý Bình Luận</value> 
+    </data>
+	<data name="ID" xml:space="preserve">
+        <value>ID</value>
+    </data>
+	<data name="User" xml:space="preserve">
+        <value>Người dùng</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>Tên truyện</value>
+    </data>
+	<data name="Content" xml:space="preserve">
+        <value>Nội dung</value>
+    </data>
+	<data name="Reply" xml:space="preserve">
+        <value>Trả lời</value>
+    </data>
+	<data name="Action" xml:space="preserve">
+        <value>Hành động</value>
+    </data>
+	<data name="Search" xml:space="preserve">
+        <value>Tìm Kiếm</value>
+    </data>
+</root>

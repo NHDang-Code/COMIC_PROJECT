@@ -235,25 +235,29 @@ body {
                     background: var(--color-primary);
                 }
 
-                #sidebar .sidebar-menu a.active span {
-                    color: var(--color-primary);
-                    margin-left: calc(1rem - 3px);
-                }
+                /*#sidebar .sidebar-menu a.active span {
+                    color: var(--color-primary);*/
+                   /* margin-left: calc(1rem - 3px);*/
+                /*}*/
 
             #sidebar .sidebar-menu a:hover {
                 color: var(--color-primary);
             }
 
-                #sidebar .sidebar-menu a:hover span {
+                /*#sidebar .sidebar-menu a:hover span {
                     margin-left: 8px;
-                }
+                }*/
 
         #sidebar .sidebar-menu .message-count {
             background: var(--color-danger);
             color: var(--color-white);
             padding: 2px 10px;
-            font-size: 11px;
+            font-size: 1rem;
             border-radius: var(--border-radius-1);
+            margin-left: -0.8rem;
+            margin-top: -2rem;
+            text-transform: uppercase;
+            font-weight: bold;
         }
 
 /* ====================== header(định dạng header) ========================= */
@@ -365,11 +369,12 @@ body {
 /* ================== table-container(table) ====================== */
 /* Định dạng container của bảng */
 .table-container {
-    width: 100%;
-    margin-top: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    margin-top: 1rem;
     padding: 10px;
     background: var(--color-white);
-    border-radius: var(--border-radius-3);
+    border-radius: var(--border-radius-1);
     box-shadow: var(--box-shadow);
 }
 
@@ -440,6 +445,52 @@ td {
     color: white;
 }
 
+    .btn-edit .material-icons-sharp,
+    .btn-details .material-icons-sharp,
+    .btn-delete .material-icons-sharp {
+        font-size: 1.3rem;
+        color: white;
+        line-height: 1;
+    }
+
+.btn-icon {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    text-decoration: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, color 0.2s ease;
+    outline: none !important;
+    margin-left: 5rem;
+    
+}
+
+    .btn-icon:hover {
+        transform: scale(1.5);
+        color: var(--color-dark);
+        background: none;
+        border: none;
+    }
+
+    .btn-icon:focus,
+    .btn-icon:active {
+        outline: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .btn-icon .material-icons-sharp {
+        font-size: 1.8rem;
+        line-height: 1;
+        color: var(--color-dark);
+    }
+
 
 /*============================= Thanh tìm kiếm(table) =================*/
 .search-bar {
@@ -507,7 +558,7 @@ td {
 
 /*========================== Biểu đồ(Dashboard) ===================================*/
 .chart-container {
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius-2);
     padding: var(--card-padding);
     box-shadow: var(--box-shadow);
     margin-top: 1rem;
@@ -567,7 +618,7 @@ td {
 .insights > div {
     background: var(--color-white);
     padding: var(--card-padding);
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius-2);
     margin-top: 1rem;
     box-shadow: var(--box-shadow);
 }
@@ -630,7 +681,7 @@ td {
 .right .recent-updates .updates {
     background: var(--color-white);
     padding: var(--card-padding);
-    border-radius: var(--card-border-radius);
+    border-radius: var(--border-radius-2);
     box-shadow: var(--box-shadow);
 }
 
@@ -662,7 +713,7 @@ td {
         gap: 1rem;
         margin-bottom: 0.7rem;
         padding: 1.4rem var(--card-padding);
-        border-radius: var(--border-radius-3);
+        border-radius: var(--border-radius-1);
         box-shadow: var(--box-shadow);
     }
 
@@ -969,14 +1020,14 @@ strong {
 }
 
 .page-link {
-    border-radius: 50% !important; /* Circular shape */
+    border-radius: var(--border-radius-2) !important; /* Circular shape */
     background-color: #007bff; /* Blue background for links */
     color: white; /* White text color */
     border: none; /* Removes the default border */
     padding: 6px 12px; /* Smaller padding for compact size */
     font-size: 1rem; /* Smaller font size */
-    width: 30px; /* Fixed width to make it circular */
-    height: 30px; /* Fixed height to make it circular */
+    width: 40px; /* Fixed width to make it circular */
+    height: 40px; /* Fixed height to make it circular */
     display: flex; /* Flexbox for centering the text */
     justify-content: center;
     align-items: center;
@@ -985,6 +1036,7 @@ strong {
     .page-link:hover {
         background-color: #0056b3; /* Darker blue on hover */
         text-decoration: none; /* Removes underline when hovered */
+        color: white;
     }
 
 .page-item.active .page-link {
@@ -1030,7 +1082,7 @@ strong {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    margin: 10px;
+    
 }
 
 /* Đánh số thứ tự ảnh */
@@ -1190,6 +1242,8 @@ strong {
 
 
 
+
+
 /* ======================= Media ================================ */
 @media screen and (max-width: 1200px) {
     /*================== sidebar ================== */
@@ -1219,9 +1273,9 @@ strong {
                 font-size: 1.8rem; /* Tăng kích thước icon */
             }
 
-        #sidebar .sidebar-menu .message-count {
+        /*#sidebar .sidebar-menu .message-count {
             display: none;
-        }
+        }*/
 
         #sidebar .sidebar-menu a:last-child {
             position: relative;
@@ -1308,6 +1362,239 @@ strong {
         padding: 5px 10px;
     }
 }
+
+
+/*======================== Prodfile-user =======================*/
+/* Tổng container */
+.profile-user-container {
+    margin-top: 1rem;
+}
+
+/* PHẦN TEAM + AVATAR */
+.profile-user-team {
+    position: relative;
+    height: 350px;
+    border-bottom: 1px solid var(--color-dark);
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-1);
+    overflow: hidden;
+    margin: 1rem auto;
+    max-width: 900px;
+}
+
+.profile-user-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-user-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-white);
+    padding: 15px 20px;
+    border-top-right-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.profile-user-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-user-detail {
+    margin-left: 20px;
+}
+
+    .profile-user-detail h2 {
+        margin: 0 0 5px 0;
+    }
+
+    .profile-user-detail p {
+        margin: 2px 0;
+        color: var(--color-dark);
+    }
+
+/* PHẦN COMIC */
+.profile-user-comic {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    margin: 1rem auto;
+    max-width: 900px;
+    padding: 10px;
+}
+
+.profile-user-comic-header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-user-comic-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Dòng chứa form và nút thêm mới */
+.profile-user-comic-header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Form tìm kiếm bên trái */
+.profile-user-comic-search-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-grow: 1;
+    position: relative;
+}
+
+    
+
+.profile-user-comic-add-button {
+    white-space: nowrap;
+    padding: 10px;
+}   
+
+
+.profile-user-comic-search-input {
+    max-width: 200px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.profile-user-comic-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 200px;
+    background: var(--color-white);
+    border: 1px solid #ccc;
+    color: var(--color-dark);
+    border-radius: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 5;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+    .profile-user-comic-suggestions .suggestion-item {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid var(--color-dark);
+    }
+
+.profile-user-comic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1rem;
+}
+
+.profile-user-comic-item {
+    background: var(--color-white);
+    border-radius: var(--border-radius-1);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-user-comic-thumb {
+    width: 200px;
+    height: 250px;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+    .profile-user-comic-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.profile-user-comic-item h5 {
+    margin: 15px 10px 8px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90%;
+}
+
+.profile-user-comic-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0 15px;
+}
+
+/* Overlay */
+.comic-detail-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.comic-detail-content {
+    background: var(--color-white);
+    padding: 25px 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+    .comic-detail-content .btn-close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: none;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        color: var(--color-dark);
+    }
+
+    .comic-detail-content p {
+        color: var(--color-dark);
+    }
+
+    .profile-user-comic-pagination {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+
+
+
 
 @media screen and (max-width: 768px) {
     /* ============== sidebar ===================== */
@@ -1415,16 +1702,41 @@ strong {
 
     /*===================== table-container ================*/
     .table-container {
-        padding: 10px; /* Giảm padding */
+        margin-top: 2rem;
+        padding: 10px;
+        background: var(--color-white);
+        border-radius: var(--border-radius-3);
+        box-shadow: var(--box-shadow);
+        overflow-x: auto;
     }
 
+   
+    .header-table {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #ddd;
+    }
+
+
+    .btn-icon {
+        margin-left: 0;
+    }
+    
     table {
-        width: 100%;
-        font-size: 0.8rem; /* Thu nhỏ chữ */
+        border-collapse: collapse;
+        margin-top: 15px;
+        border: 1px solid #ddd;
+        width: auto;
+        table-layout: auto;
     }
 
     th, td {
-        padding: 8px; /* Giảm padding */
+        padding: 8px 12px;
+        text-align: center;
+        border: 1px solid #ddd;
+        white-space: nowrap;
     }
 
     .table-container h1 {

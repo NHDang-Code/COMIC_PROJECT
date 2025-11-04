@@ -34,6 +34,9 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Models
 
         public bool IsLocked { get; set; } = false;
 
+        public DateTime? LockoutEndTime { get; set; }
+
+
         public int? LevelTypeId { get; set; }
 
         public virtual LevelTypeModel? LevelType { get; set; }
@@ -55,6 +58,11 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Models
         public virtual ICollection<LikeModel> Likes { get; set; } = new List<LikeModel>();
 
         public virtual ICollection<PaymentHistoryModel> PaymentHistories { get; set; } = new List<PaymentHistoryModel>();
+
+        public virtual ICollection<MomoPayModel> MomoPays { get; set; } = new List<MomoPayModel>();
+        public virtual ICollection<MomoCreateModel> MomoCreates { get; set; } = new List<MomoCreateModel>();
+
+
 
     }
 }

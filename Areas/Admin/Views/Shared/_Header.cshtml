@@ -1,4 +1,18 @@
 ﻿@using System.Security.Claims
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHttpContextAccessor HttpContextAccessor
+@inject IViewLocalizer Localizer
+
+@{
+    var httpContext = HttpContextAccessor.HttpContext;
+    var result = httpContext.AuthenticateAsync("AdminScheme").Result;
+    var adminUser = result.Succeeded ? result.Principal : new ClaimsPrincipal(new ClaimsIdentity());
+
+    var name = adminUser.Identity?.Name;
+    var role = adminUser.FindFirst(ClaimTypes.Role)?.Value;
+    var avatar = adminUser.FindFirst("UserImage")?.Value;
+}
 
 <div class="top">
     <button id="menu-btn">
@@ -10,14 +24,14 @@
     </div>
     <div class="profile">
         <div class="info">
-            <p>Xin Chào: <b>@User.Identity.Name</b></p>
-            <small class="text-muted">Vai trò: @User.FindFirst(ClaimTypes.Role)?.Value</small>
+            <p style="color: var(--color-dark) !important">@Localizer["Hello"]: <b>@name</b></p>
+            <small class="text-muted" style="color: var(--color-dark) !important">@Localizer["Role"]: @role</small>
         </div>
         <div class="profile-photo">
-            @if (User.Identity.IsAuthenticated)
+            @if (adminUser.Identity?.IsAuthenticated ?? false)
             {
-               
-                <img src="@Url.Content($"/{User.FindFirst("UserImage")?.Value}")" alt="avatar">
+
+                <img src="@Url.Content($"/{avatar}")" alt="avatar">
             }
             else
             {

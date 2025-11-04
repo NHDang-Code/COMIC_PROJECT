@@ -14,6 +14,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Models
         [DataType(DataType.DateTime)]
         public DateTime? LastReadAt { get; set; }
 
+        public int? ScrollY { get; set; }
         public virtual UserModel? User { get; set; } = null!;
         public virtual ComicModel? Comic { get; set; } = null!;
         public virtual ChapterModel? Chapter { get; set; } = null!;

@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="~/css/default_css/default.css" asp-append-version="true" />
 </head>
 <body>
+    <!-- Ticker chạy ngang -->
+    <div id="ticker-container" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 9999; overflow: hidden; pointer-events: none;"></div>
     <section id="header">
         @await Html.PartialAsync("~/Views/Shared/_Header.cshtml")
     </section>
@@ -42,8 +44,79 @@
     <script src="~/js/default_js/like_details.js"></script>
     <script src="~/js/default_js/chapter_details.js"></script>
     <script src="~/js/default_js/displayname_details.js"></script>
+    <script src="~/js/default_js/favorite_comic.js"></script>
+    <script src="~/js/default_js/history_comic.js"></script>
+    <script src="~/js/default_js/profile_user.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script>
+        let lastMessage = "";
+        let lastAmountType = "";
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationHub")
+            .build();
+
+        connection.on("ReceiveNotification", (message, amountType) => {
+            lastMessage = message;
+            lastAmountType = amountType;
+
+            // Hiển thị ticker và hiệu ứng tuyết
+            showTicker(message);
+            if (amountType === "siuuuu") {
+                snowEffect();
+            }
+
+            // Lưu trạng thái vào sessionStorage để phục hồi sau khi reload
+            sessionStorage.setItem("tickerMessage", message);
+            sessionStorage.setItem("amountType", amountType);
+        });
+
+        connection.start().catch(err => console.error(err));
+
+        // Khi tải lại trang, kiểm tra nếu có thông báo đã lưu
+        window.addEventListener("load", () => {
+            const msg = sessionStorage.getItem("tickerMessage");
+            const type = sessionStorage.getItem("amountType");
+
+            if (msg && type) {
+                showTicker(msg);
+                if (type === "siuuuu") {
+                    snowEffect();
+                }
+                // Xóa sau khi hiển thị lại
+                sessionStorage.removeItem("tickerMessage");
+                sessionStorage.removeItem("amountType");
+            }
+        });
+
+        function showTicker(message) {
+            const ticker = document.createElement("div");
+            ticker.className = "ticker";
+            ticker.innerHTML = message;
+            document.getElementById("ticker-container").appendChild(ticker);
+            setTimeout(() => ticker.remove(), 10000);
+        }
+
+        function snowEffect() {
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement("div");
+                flake.className = "snowflake";
+                flake.textContent = "💎";
+                flake.style.left = Math.random() * 100 + "vw";
+                flake.style.position = "fixed";
+                flake.style.top = "-10px";
+                flake.style.fontSize = "20px";
+                flake.style.zIndex = 9999;
+
+                const duration = Math.random() * 3 + 2; // 2-5s
+                flake.style.animation = `fall ${duration}s linear`;
+                document.body.appendChild(flake);
+
+                setTimeout(() => flake.remove(), duration * 1000);
+            }
+        }
+
         $(function () {
             const successMessage = '@TempData["success"]'.trim();
             const errorMessage = '@TempData["error"]'.trim();

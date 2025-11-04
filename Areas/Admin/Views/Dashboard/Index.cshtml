@@ -1,12 +1,25 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Dashboard";
     int totalComics = (int)ViewData["totalComics"];
     int totalChapters = (int)ViewData["totalChapters"];
     int totalViews = (int)ViewData["TotalViews"];
+
+    int totalChapterPurchases = (int)ViewData["TotalChapterPurchases"];
+    int totalFramePurchases = (int)ViewData["TotalFramePurchases"];
+    int newUsers = (int)ViewData["NewUsers"];
+
+   
+
+    var pointRate = 109m / 10000m;
 }
 
 
 <div class="dashboard-container mt-3">
-    <h1>Dashboard</h1>
+    <h1>@Localizer["Dashboard"]</h1>
     <div class="dashboard-content">
         <div class="left-section">
             <div class="insights">
@@ -14,88 +27,76 @@
                     <span class="material-icons-sharp">analytics</span>
                     <div class="middle">
                         <div class="left">
-                            <h3>Doanh thu</h3>
-                            <h1 class="text-min">2.500.000.000</h1>
+                            <h3>@Localizer["Revenue"]</h3>
+                            <h1 class="text-min">@ViewData["TotalMomoXu"] @Localizer["Coin"]</h1>
                         </div>
                     </div>
-                    <small class="text-muted">từ trước đến nay</small>
+                    <small class="text-muted">@Localizer["NextDay"]</small>
                 </div>               
                 
                 <div class="comic-total">
                     <span class="material-icons-sharp">history_edu</span>
                     <div class="middle">
                         <div class="left">
-                            <h3>Tổng số truyện</h3>
+                            <h3>@Localizer["AllComic"]</h3>
                             <h1 class="text-min">@totalComics.ToString("0,#")</h1>
                         </div>
                     </div>
-                    <small class="text-muted">từ trước đến nay</small>
+                    <small class="text-muted">@Localizer["NextDay"]</small>
                 </div>
 
                 <div class="chapter-total">
                     <span class="material-icons-sharp">description</span>
                     <div class="middle">
                         <div class="left">
-                            <h3>Tổng số chương</h3>
+                            <h3>@Localizer["AllChapter"]</h3>
                             <h1 class="text-min">@totalChapters.ToString("0,#")</h1>
                         </div>
                     </div>
-                    <small class="text-muted">từ trước đến nay</small>
+                    <small class="text-muted">@Localizer["NextDay"]</small>
                 </div>
             </div>
             <!-- hết  -->
             <div class="chart-container">
-                <h1 class="chart-title">Biểu đồ Thống Kê</h1>
+                <h1 class="chart-title">@Localizer["StatisticalChart"]</h1>
                 <div id="chart"></div>
             </div>
         </div>
         <!-- ========================== right=========================== -->
         <div class="right">
             <div class="recent-updates">
-                <h2>Nạp gần đây</h2>
+                <h2>@Localizer["RecentlyLoaded"]</h2>
                 <div class="updates">
-                    <div class="update">
-                        <div class="profile-photo">
-                            <img src="~/media/icons/avatar_thor_gift.gif" alt="">
+                    @foreach (var payment in ViewData["RecentMomoPayments"] as List<MomoPayModel>)
+                    {
+                        var coin = Math.Round(payment.AmountMomo * pointRate);
+
+                        <div class="update">
+                            <div class="profile-photo">
+                                <img src="~/@payment.User.UserImage" alt="">
+                            </div>
+                            <div class="message">
+                                <p><b>@payment.User?.UserName:</b> @coin.ToString("0,#") 🪙</p>
+                                <small class="text-muted">@Localizer["NewDay"]</small>
+                            </div>
                         </div>
-                        <div class="message">
-                            <p><b>Tokuda:</b> 999 🪙</p>
-                            <small class="text-muted"> 2 phút trước</small>
-                        </div>
-                    </div>
-                    <div class="update">
-                        <div class="profile-photo">
-                            <img src="~/media/icons/avatar_thor_gift.gif" alt="">
-                        </div>
-                        <div class="message">
-                            <p><b>Caubanh:</b> 778 🪙</p>
-                            <small class="text-muted"> 3 phút trước</small>
-                        </div>
-                    </div>
-                    <div class="update">
-                        <div class="profile-photo">
-                            <img src="~/media/icons/avatar_thor_gift.gif" alt="">
-                        </div>
-                        <div class="message">
-                            <p><b>Goku</b> 300 🪙</p>
-                            <small class="text-muted"> 2 phút trước</small>
-                        </div>
-                    </div>
+                    }
+
                 </div>
             </div>
             <!-- hết recent-updates -->
             <div class="sales-analytics">
-                <h2>Phân tích</h2>
+                <h2>@Localizer["Analysis"]</h2>
                 <div class="item online">
                     <div class="icon">
                         <span class="material-icons-sharp">payments</span>
                     </div>
                     <div class="right">
                         <div class="info">
-                            <h3>Lượng mua chapter</h3>
-                            <small class="text-muted">24 giờ qua</small>
+                            <h3>@Localizer["ChapterPurchaseAmount"]</h3>
+                            <small class="text-muted">@Localizer["NextDay"]</small>
                         </div>
-                        <h3>3849</h3>
+                        <h3>@totalChapterPurchases.ToString("N0")</h3>
                     </div>
                 </div>
                 <div class="item offline">
@@ -104,10 +105,10 @@
                     </div>
                     <div class="right">
                         <div class="info">
-                            <h3>Lượng mua khung</h3>
-                            <small class="text-muted">24 giờ qua</small>
+                            <h3>@Localizer["FramePurchaseAmount"]</h3>
+                            <small class="text-muted">@Localizer["NextDay"]</small>
                         </div>
-                        <h3>1100</h3>
+                        <h3>@totalFramePurchases.ToString("N0")</h3>
                     </div>
                 </div>
                 <div class="item customers">
@@ -116,16 +117,16 @@
                     </div>
                     <div class="right">
                         <div class="info">
-                            <h3>Người mới</h3>
-                            <small class="text-muted">24 giờ qua</small>
+                            <h3>@Localizer["NewUser"]</h3>
+                            <small class="text-muted">@Localizer["24h"]</small>
                         </div>
-                        <h3>45</h3>
+                        <h3>@newUsers.ToString("N0")</h3>
                     </div>
                 </div>
                 <div class="item add-movie">
                     <div>
                         <span class="material-icons-sharp">add</span>
-                        <a href="@Url.Action("Create", "TranslationTeam", new { area = "Admin" })"><h3>Thêm Nhóm Dịch</h3></a>
+                        <a href="@Url.Action("Create", "TranslationTeam", new { area = "Admin" })"><h3>@Localizer["AddTran"]</h3></a>
                     </div>
                 </div>
             </div>
@@ -133,3 +134,62 @@
     </div>
 </div>
 
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const weeklySpending = @Html.Raw(JsonSerializer.Serialize(ViewData["WeeklySpending"] ?? Array.Empty<object>()));
+            const weeklyIncome = @Html.Raw(JsonSerializer.Serialize(ViewData["WeeklyMomoIncome"] ?? Array.Empty<object>()));
+
+            if ((!Array.isArray(weeklySpending) || weeklySpending.length === 0) &&
+                (!Array.isArray(weeklyIncome) || weeklyIncome.length === 0)) {
+                document.getElementById("chart").innerHTML =
+                    "<p class='text-center'>Không có dữ liệu thu/chi trong tuần.</p>";
+                return;
+            }
+
+            const categories = weeklySpending.map(x => x.Name);
+            const spendingValues = weeklySpending.map(x => x.Total);
+            const incomeValues = weeklyIncome.map(x => x.Total);
+
+            new ApexCharts(document.querySelector("#chart"), {
+                series: [
+                    { name: "Chi tiêu", data: spendingValues },
+                    { name: "Thu nhập", data: incomeValues }
+                ],
+                chart: {
+                    type: "bar",
+                    height: 350,
+                    toolbar: { show: false },
+                    foreColor: "#000"
+                },
+                plotOptions: {
+                    bar: {
+                        horizontal: false,
+                        columnWidth: "55%",
+                        endingShape: "rounded"
+                    }
+                },
+                colors: ["#dc3545", "#198754"],
+                dataLabels: { enabled: false },
+                stroke: { show: true, width: 2 },
+                xaxis: {
+                    categories,
+                    title: { text: "Ngày trong tuần", style: { color: "#000" } }
+                },
+                yaxis: {
+                    title: { text: "Số tiền (xu)", style: { color: "#000" } },
+                    labels: {
+                        style: { colors: "#000" },
+                        formatter: v => v.toLocaleString("vi-VN") + " xu"
+                    }
+                },
+                tooltip: {
+                    y: { formatter: v => v.toLocaleString("vi-VN") + " xu" }
+                }
+            }).render();
+        });
+    </script>
+
+
+}

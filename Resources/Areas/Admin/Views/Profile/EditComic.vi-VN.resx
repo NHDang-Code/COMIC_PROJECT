@@ -12,6 +12,9 @@
 	<data name="Author">
 		<value>Tên Tác Giả</value>
 	</data>
+	<data name="Views">
+		<value>Lượt Xem</value>
+	</data>
 	<data name="ComicDescription">
 		<value>Giới Thiệu</value>
 	</data>

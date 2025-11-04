@@ -12,6 +12,9 @@
 	<data name="Author">
 		<value>作者</value>
 	</data>
+	<data name="Views">
+		<value>看</value>
+	</data>
 	<data name="ComicDescription">
 		<value>介绍</value>
 	</data>

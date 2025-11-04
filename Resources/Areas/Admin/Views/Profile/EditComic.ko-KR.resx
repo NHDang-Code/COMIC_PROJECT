@@ -12,6 +12,9 @@
 	<data name="Author">
 		<value>작가</value>
 	</data>
+	<data name="Views">
+		<value>보다</value>
+	</data>
 	<data name="ComicDescription">
 		<value>소개하다</value>
 	</data>

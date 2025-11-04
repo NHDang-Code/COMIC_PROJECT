@@ -1,0 +1,244 @@
+﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.Models.UserModel
+
+@{
+    ViewData["Title"] = "Trang Cá Nhân";
+}
+
+<form asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-image">
+                    <div class="cover-image position-relative">
+                        <img id="coverImagePreview"
+                             src="@Url.Content("~/" + (!string.IsNullOrEmpty(Model.CoverUserImage) ? Model.CoverUserImage : "media/cover_image/cover_image.jpg"))"
+                             class="cover-img" alt="Cover Image">
+                        <span class="material-icons-sharp edit-icon" id="uploadCoverImageIcon">add_photo_alternate</span>
+                    </div>
+
+                    <div class="user-image position-relative">
+                        <img id="userImagePreview"
+                             src="@Url.Content("~/" + (!string.IsNullOrEmpty(Model.UserImage) ? Model.UserImage : "media/user_image/logo_dragon.jpg"))"
+                             class="profile-image" alt="Profile Image">
+                        <span class="material-icons-sharp edit-icon" id="uploadUserImageIcon">photo_camera</span>
+                    </div>
+
+
+                    <input type="file" id="UserImage" name="UserImage" accept="image/*" style="display: none;" />
+                    <input type="file" id="CoverUserImage" name="CoverUserImage" accept="image/*" style="display: none;" />
+
+
+                    @if (!string.IsNullOrEmpty(ViewBag.FrameImage))
+                    {
+                        <div class="user-frame-profile">
+                            <img id="frameImagePreview" src="@ViewBag.FrameImage" class="frame-image" alt="Frame Image">
+                        </div>
+                    }
+                </div>
+                <div class="progress-container">
+                    <div class="level-info">
+                        <span class="current-level">@ViewBag.UserDisplayName</span>
+                        <span class="next-level">@ViewBag.NextLevelDisplayName</span>
+                    </div>
+                    <div class="progress-box">
+                        <div class="progress-bar" style="width: @ViewBag.ProgressPercentage%"></div>
+                        <span class="progress-text">@ViewBag.ProgressPercentage%</span>
+                    </div>
+                    <div class="points-content mt-2">Kinh Nghiệm 🧪 : @Model.Points.ToString("0,#")</div>
+                    <div class="points-content mt-2">Xu 🪙 : @Model.Coin.ToString("N0")</div>
+                    <div class="frame-shop mt-3">                      
+                        <button id="openShopBtn" class="btn btn-success ">Shop Khung</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="profile-body">
+            <h2 class="mb-0 d-flex justify-content-center">Thông Tin Cá Nhân</h2>
+            <div class="user-setting">
+
+                <input type="hidden" asp-for="UserId" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tài khoản:</label>
+                    <input class="form-control" type="text" name="UserName" value="@Model.UserName" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email:</label>
+                    <input class="form-control" type="text" name="UserEmail" value="@Model.UserEmail" readonly />
+                </div>                
+
+                <div class="form-group">
+                    <label class="form-label fw-bold">Loại cấp bậc</label>
+                    <div class="row">
+                        @foreach (var levelType in ViewBag.LevelTypes as List<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.LevelTypeModel>)
+                        {
+                            <div class="col-6 col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           id="levelType_@levelType.LevelTypeId"
+                                           value="@levelType.LevelTypeId"
+                                           name="LevelTypeId"
+                                    @(levelType.LevelTypeId == Model.LevelTypeId ? "checked" : "") />
+                                    <label class="form-check-label" for="levelType_@levelType.LevelTypeId">
+                                        @levelType.TypeName
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <span asp-validation-for="LevelTypeId" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success btn-sm flex-fill me-2 p-2 rounded-pill">Cập Nhật</button>
+                    <a href="@Url.Action("ChangePassword","ProfileUser")" class="btn btn-purple btn-sm flex-fill me-2 text-white p-2 rounded-pill">Đổi Mật Khẩu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (ViewBag.AllFrames != null)
+{
+    var frames = ViewBag.AllFrames as List<K21CNT2_NguyenHaiDang_2110900067_DATN.Models.FrameModel>;
+    var ownedFrames = ViewBag.UserOwnedFrames as List<int> ?? new List<int>();
+    var currentFrameId = Model.CurrentFrameId;
+
+    <div class="sell-frame" id="sellFrame">
+
+        <button class="btn-close-frame" onclick="document.getElementById('sellFrame').classList.remove('active')">✖</button>
+
+        <div class="sell-frame-header text-center">
+            <div class="frame-sell-image position-relative mb-3">
+                @if (!string.IsNullOrEmpty(Model.UserImage))
+                {
+                    <div class="user-image-sell">
+                        <img src="@Url.Content("~/" + Model.UserImage)" class="img-user" />
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(ViewBag.FrameImage))
+                {
+                    <div class="user-frame-sell">
+                        <img src="@ViewBag.FrameImage" class="img-frame" />
+                    </div>
+                }
+            </div>
+
+            
+
+            <p class="user-coin m-2">
+                Xu Của Bạn: <span class="badge bg-info">@ViewBag.UserCoin.ToString("N0") 🪙</span>
+            </p>
+        </div>
+
+        <div class="sell-frame-body mt-4">
+            <div class="row">
+                @foreach (var frame in frames)
+                {
+                    var owned = ownedFrames.Contains(frame.FrameId);
+                    var isSelected = frame.FrameId == currentFrameId;
+
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="card frame-box text-center shadow-sm p-2 position-relative">
+                            <img src="@frame.FrameImage" class="img-fluid rounded mb-2 frame-thumbnail" data-frame-url="@frame.FrameImage" />
+
+                            <div class="position-absolute top-0 end-0 p-1">
+                                <span class="material-icons-sharp @(owned ? "text-success" : "text-danger")">
+                                    @(owned ? "lock_open" : "lock")
+                                </span>
+                            </div>
+
+                            <h6 class="card-title small-text mb-1">@frame.FrameName</h6>
+
+                            <p class="card-text small-text">
+                                @if (frame.IsFree)
+                                {
+                                    <span class="badge bg-success">Miễn phí</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">@frame.Coin?.ToString("N0")</span>
+                                }
+                            </p>
+
+                            @if (owned)
+                            {
+                                if (!isSelected)
+                                {
+                                    <form asp-action="SetCurrentFrame" asp-controller="FrameSell" method="post">
+                                        <input type="hidden" name="frameId" value="@frame.FrameId" />
+                                        <button class="btn btn-outline-success btn-sm w-100">Sử dụng</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-success">Đang sử dụng</span>
+                                }
+                            }
+                            else
+                            {
+                                if (frame.IsFree)
+                                {
+                                    <form asp-action="ClaimFreeFrame" asp-controller="FrameSell" method="post">
+                                        <input type="hidden" name="frameId" value="@frame.FrameId" />
+                                        <button class="btn btn-success btn-sm w-100">Nhận miễn phí</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="PurchaseFrame" asp-controller="FrameSell" method="post">
+                                        <input type="hidden" name="frameId" value="@frame.FrameId" />
+                                        <button class="btn btn-warning btn-sm w-100">Mua khung</button>
+                                    </form>
+                                }
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+
+
+<script>
+    const sellFrame = document.getElementById('sellFrame');
+
+   
+    document.getElementById('openShopBtn').addEventListener('click', function (e) {
+        e.preventDefault();
+        sellFrame.classList.add('active');
+        localStorage.setItem('sellFrameOpen', 'true');
+    });
+
+    
+    document.querySelector('.btn-close-frame').addEventListener('click', function () {
+        sellFrame.classList.remove('active');
+        localStorage.removeItem('sellFrameOpen');
+    });
+
+
+    window.addEventListener('DOMContentLoaded', function () {
+        if (localStorage.getItem('sellFrameOpen') === 'true') {
+            sellFrame.classList.add('active');
+        }
+        const thumbnails = document.querySelectorAll('.frame-thumbnail');
+        const previewImage = document.querySelector('.user-frame-sell img');
+
+        thumbnails.forEach(function (thumbnail) {
+            thumbnail.addEventListener('click', function () {
+                const newFrameUrl = this.getAttribute('data-frame-url');
+                if (previewImage) {
+                    previewImage.setAttribute('src', newFrameUrl);
+                }
+            });
+        });
+    });
+</script>
+
+

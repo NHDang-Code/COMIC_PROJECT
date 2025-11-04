@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="DeleteUser">
+		<value>删除用户</value>
+	</data>
+	<data name="Management">
+		<value>您确定要删除该用户：</value>
+	</data>
+	<data name="No">
+		<value>否？</value>
+	</data>
+	<data name="UserName">
+		<value>用户名</value>
+	</data>
+	<data name="Email">
+		<value>电子邮件</value>
+	</data>
+	<data name="Delete" xml:space="preserve">
+        <value>删除用户</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>返回</value>
+    </data>
+</root>

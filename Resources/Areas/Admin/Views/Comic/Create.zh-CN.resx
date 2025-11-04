@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="CreateComic" xml:space="preserve">
+        <value>建立漫畫</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>漫畫名稱</value>
+	</data>
+	<data name="Slug" xml:space="preserve">
+		<value>Slug</value>
+	</data>
+	<data name="ComicAuthor" xml:space="preserve">
+		<value>作者</value>
+	</data>
+	<data name="ComicDescription" xml:space="preserve">
+		<value>簡介</value>
+	</data>
+	<data name="ComicImage" xml:space="preserve">
+		<value>漫畫圖片</value>
+	</data>
+	<data name="Genre" xml:space="preserve">
+        <value>類型</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>翻譯組</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>國家</value>
+    </data>
+	<data name="Create" xml:space="preserve">
+        <value>新增</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>返回</value>
+    </data>
+</root>

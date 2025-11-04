@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="ComicManagement" xml:space="preserve">
+        <value>만화 관리</value> 
+    </data>
+	<data name="ID" xml:space="preserve">
+        <value>ID</value>
+    </data>
+	<data name="ComicImage" xml:space="preserve">
+        <value>이미지</value>
+    </data>
+	<data name="ComicName" xml:space="preserve">
+        <value>만화 제목</value>
+    </data>
+	<data name="TranslationTeam" xml:space="preserve">
+        <value>번역 팀</value>
+    </data>
+	<data name="Nation" xml:space="preserve">
+        <value>국가</value>
+    </data>
+	<data name="Action" xml:space="preserve">
+        <value>작업</value>
+    </data>
+	<data name="Search" xml:space="preserve">
+        <value>검색</value>
+    </data>
+	<data name="AllChapter" xml:space="preserve">
+        <value>총 챕터 수</value>
+    </data>
+	<data name="AddNew" xml:space="preserve">
+        <value>새로 추가</value>
+    </data>
+</root>

@@ -1,4 +1,7 @@
-﻿@model K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.ViewModels.ComicViewModel
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@model K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.ViewModels.ComicViewModel
 
 @{
     int stt = 1;
@@ -6,26 +9,26 @@
 
 <div class="table-container">
     <div class="header-table">
-        <h1>Quản lý Truyện</h1>
+        <h1>@Localizer["ComicManagement"]</h1>
         <div class="search-bar">
             <form method="get">
-                <input type="text" name="search" value="@Model.SearchTerm" placeholder="Tìm kiếm ...">
+                <input type="text" name="search" value="@Model.SearchTerm" placeholder="@Localizer["Search"] ...">
                 <button type="submit" class="btn"><span class="material-icons-sharp">search</span></button>
             </form>
-            <a asp-action="Create" class="btn btn-create">Thêm mới</a>
+            <a asp-action="Create" class="btn btn-create">@Localizer["AddNew"]</a>
         </div>
     </div>
 
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Ảnh</th>
-                <th>Tên Truyện</th>
-                <td>Nhóm Dịch</td>
-                <td>Quốc Gia</td>
-                <td>Số Chương</td>
-                <th>Hành Động</th>
+                <th>@Localizer["ID"]</th>
+                <th>@Localizer["ComicImage"]</th>
+                <th>@Localizer["ComicName"]</th>
+                <td>@Localizer["TranslationTeam"]</td>
+                <td>@Localizer["Nation"]</td>
+                <td>@Localizer["AllChapter"]</td>
+                <th>@Localizer["Action"]</th>
             </tr>
         </thead>
         <tbody>
@@ -37,13 +40,13 @@
                     <td style="height:80px; width:60px">
                         <img src="~/@Url.Content(item.ComicImage)" alt="Comic Image" class="img-fluid" style="height: 50px;width:50px" />
                     </td>
-                    <td class="max-text">@item.ComicName</td>
-                    <td class="max-text">@(item.TranslationTeam != null ? item.TranslationTeam.TeamName : "Không có")</td>
-                    <td class="max-text">@(item.Nation != null ? item.Nation.NationName : "Không có")</td>
+                    <td>@item.ComicName</td>
+                    <td>@(item.TranslationTeam != null ? item.TranslationTeam.TeamName : "Không có")</td>
+                    <td>@(item.Nation != null ? item.Nation.NationName : "Không có")</td>
                     <td>@item.Chapters.Count</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.ComicId" class="btn btn-edit">Sửa</a>
-                        <a asp-action="Delete" asp-route-id="@item.ComicId" class="btn btn-delete">Xóa</a>
+                        <a asp-action="Edit" asp-route-id="@item.ComicId" class="btn btn-edit"><span class="material-icons-sharp">edit</span></a>
+                        <a asp-action="Delete" asp-route-id="@item.ComicId" class="btn btn-delete"><span class="material-icons-sharp">delete_forever</span></a>
                     </td>
                 </tr>
                 stt++;
@@ -56,15 +59,24 @@
 <div class="d-flex justify-content-center mt-2">
     <nav aria-label="Page navigation">
         <ul class="pagination">
-
-            @for (int i = Model.Pagination.StartPage; i <= Model.Pagination.EndPage; i++)
+            @foreach (var p in Model.Pagination.PagesToDisplay)
             {
-                <li class="page-item @(i == Model.Pagination.CurrentPage ? "active" : "")">
-                    <a class="page-link" href="@Url.Action("Index", new { search = Model.SearchTerm, page = i })">@i</a>
-                </li>
+                if (p is int pageNum)
+                {
+                    <li class="page-item @(pageNum == Model.Pagination.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { search = Model.SearchTerm, page = pageNum })">@pageNum</a>
+                    </li>
+                }
+                else if (p is string dot && dot == "...")
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">…</span>
+                    </li>
+                }
             }
         </ul>
     </nav>
 </div>
+
 
 

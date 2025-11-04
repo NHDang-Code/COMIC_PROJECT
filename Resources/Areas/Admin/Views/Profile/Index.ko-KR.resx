@@ -24,17 +24,31 @@
 	<data name="AddComic">
 		<value>만화 추가</value>
 	</data>
+	<data name="SearchComic">
+		<value>스토리 검색</value>
+	</data>
+	<data name="Author">
+		<value>작가</value>
+	</data>
+	<data name="ComicDescription">
+		<value>설명하다</value>
+	</data>
+	<data name="Day">
+		<value>생성일</value>
+	</data>
 	<data name="View">
-		<value>보기</value>
+		<value>보다</value>
 	</data>
-	<data name="Edit">
-		<value>수정</value>
+	<data name="Action">
+		<value>상황</value>
 	</data>
-	<data name="Delete">
-		<value>삭제</value>
+	<data name="Nation">
+		<value>국가</value>
 	</data>
 	<data name="NoComic">
 		<value>아직 업로드된 만화가 없습니다.</value>
 	</data>
-
+	<data name="ViewChapter">
+		<value>스토리 챕터 보기</value>
+	</data>
 </root>

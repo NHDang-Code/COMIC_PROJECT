@@ -51,8 +51,8 @@ function filterChapters() {
 
 $(document).ready(function () {
     let chapterId = $("#chapter-container").data("chapter-id");
-    let interval = 30000;
-    let pointsPerInterval = 50;
+    let interval = 50000;
+    let pointsPerInterval = 30;
 
     function increasePoints() {
         $.ajax({
@@ -73,4 +73,7 @@ $(document).ready(function () {
 
     setInterval(increasePoints, interval);
 });
+
+
+
 

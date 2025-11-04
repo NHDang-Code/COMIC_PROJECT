@@ -2,40 +2,36 @@
 {
     public class Paginate
     {
-        public int TotalItems { get; private set; } //tổng số items
-        public int PageSize { get; private set; } //tổng số item/trang
-        public int CurrentPage { get; private set; } //trang hiện tại
+        public int TotalItems { get; private set; }
+        public int PageSize { get; private set; }
+        public int CurrentPage { get; private set; }
 
-        public int TotalPages { get; private set; } //tổng trang
-        public int StartPage { get; private set; } //trang bắt đầu
-        public int EndPage { get; private set; } //trang kết thúc
-        public Paginate()
+        public int TotalPages { get; private set; }
+        public int StartPage { get; private set; }
+        public int EndPage { get; private set; }
+
+        public Paginate() { }
+
+        public Paginate(int totalItems, int page, int pageSize = 10)
         {
+            int totalPages = (int)Math.Ceiling((decimal)totalItems / pageSize);
+            int currentPage = page;
 
-        }
-        public Paginate(int totalItems, int page, int pageSize = 10) //10 items/trang
-        {
-            //làm tròn tổng items/10 items trên 1 trang VD:16 items/10 = tròn 3 trang
-            int totalPages = (int)Math.Ceiling((decimal)totalItems / (decimal)pageSize); //33/10 = 3.3 4 trang
-
-            int currentPage = page; //page hiện tại = 1
-
-            int startPage = currentPage - 5; //trang bắt đầu trừ 5 button / 10-5 = 5
-            int endPage = currentPage + 4; //trang cuối sẽ cộng thêm 4 button 5 + 4
+            int startPage = currentPage - 5;
+            int endPage = currentPage + 4;
 
             if (startPage <= 0)
             {
-                //nếu số trang bắt đầu nhỏ hơn or = 0 thì số trang cuối sẽ bằng 
-                endPage = endPage - (startPage - 1); //6 - (-3 - 1) = 10;
+                endPage = endPage - (startPage - 1);
                 startPage = 1;
-
             }
-            if (endPage > totalPages) //nếu số page cuối > số tổng trang 
+
+            if (endPage > totalPages)
             {
-                endPage = totalPages; //số page cuối = số tổng trang
-                if (endPage > 10) //nếu số page cuối > 10
+                endPage = totalPages;
+                if (endPage > 10)
                 {
-                    startPage = endPage - 9; //trang bắt đầu = trang cuối - 9
+                    startPage = endPage - 9;
                 }
             }
 
@@ -45,6 +41,41 @@
             TotalPages = totalPages;
             StartPage = startPage;
             EndPage = endPage;
+        }
+
+        
+        public List<object> PagesToDisplay => GetPagesToDisplay();
+
+  
+        private List<object> GetPagesToDisplay()
+        {
+            var pages = new List<object>();
+
+            if (TotalPages <= 7)
+            {
+                for (int i = 1; i <= TotalPages; i++)
+                    pages.Add(i);
+            }
+            else
+            {
+                pages.Add(1);
+
+                if (CurrentPage > 4)
+                    pages.Add("...");
+
+                int start = Math.Max(2, CurrentPage - 1);
+                int end = Math.Min(TotalPages - 1, CurrentPage + 1);
+
+                for (int i = start; i <= end; i++)
+                    pages.Add(i);
+
+                if (CurrentPage < TotalPages - 3)
+                    pages.Add("...");
+
+                pages.Add(TotalPages);
+            }
+
+            return pages;
         }
     }
 }

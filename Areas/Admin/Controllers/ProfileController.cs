@@ -22,8 +22,9 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             _context = context;
 
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1, string search = "")
         {
+            const int PageSize = 8;
             var email = User.FindFirstValue(ClaimTypes.Email);
 
             if (string.IsNullOrEmpty(email))
@@ -40,7 +41,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                     .ThenInclude(uf => uf.Frame)
                 .Include(u => u.Members)
                     .ThenInclude(m => m.TranslationTeam)
-                        .ThenInclude(t => t.Comics)
                 .FirstOrDefaultAsync(u => u.UserEmail == email);
 
             if (user == null)
@@ -48,17 +48,69 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            var teamComics = user.Members
-                .Where(m => m.TranslationTeam != null && m.TranslationTeam.Comics != null)
-                .SelectMany(m => m.TranslationTeam.Comics)
-                .GroupBy(c => c.ComicId)
-                .Select(g => g.First())
+            var userTeamIds = user.Members
+                .Where(m => m.TranslationTeam != null)
+                .Select(m => m.TranslationTeam.TeamId)
                 .ToList();
 
+            var allComics = _context.Comics
+                .Include(c => c.TranslationTeam)
+                .Include(c => c.Nation)
+                .Where(c => c.TeamId != null && userTeamIds.Contains(c.TeamId.Value));
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                allComics = allComics.Where(c => c.ComicName.Contains(search));
+            }
+
+            ViewBag.Search = search;
+            ViewBag.Suggestions = await _context.Comics
+                .Where(c => c.TeamId != null && userTeamIds.Contains(c.TeamId.Value))
+                .OrderByDescending(c => c.CreatedDate)
+                .Select(c => c.ComicName)
+                .Distinct()
+                .Take(5)
+                .ToListAsync();
+
+            int totalComics = await allComics.CountAsync();
+            var paginate = new Paginate(totalComics, page, PageSize);
+
+            var pagedComics = await allComics
+                .OrderByDescending(c => c.CreatedDate)
+                .Skip((page - 1) * PageSize)
+                .Take(PageSize)
+                .ToListAsync();
+
+            ViewBag.TeamComics = pagedComics;
+            ViewBag.Paginate = paginate;
             ViewBag.TeamId = user.Members.FirstOrDefault(m => m.TranslationTeam != null)?.TranslationTeam.TeamId;
-            ViewBag.TeamComics = teamComics;            
 
             return View(user);
+        }
+
+        
+        [HttpGet]
+        public async Task<IActionResult> SuggestComic(string term)
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            var user = await _context.Users
+                .Include(u => u.Members)
+                    .ThenInclude(m => m.TranslationTeam)
+                        .ThenInclude(t => t.Comics)
+                .FirstOrDefaultAsync(u => u.UserEmail == email);
+
+            if (user == null) return Json(new { success = false });
+
+            var suggestions = user.Members
+                .Where(m => m.TranslationTeam != null)
+                .SelectMany(m => m.TranslationTeam.Comics)
+                .Where(c => c.ComicName.Contains(term))
+                .Select(c => c.ComicName)
+                .Distinct()
+                .Take(10)
+                .ToList();
+
+            return Json(new { success = true, data = suggestions });
         }
 
         [HttpGet]
@@ -78,22 +130,35 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             }
 
             int pageSize = 5;
-            var totalChapters = await _context.Chapters
-                .Where(c => c.ComicId == id && (string.IsNullOrEmpty(searchTerm)))
-                .CountAsync();
 
-            var chapters = await _context.Chapters
-                .Where(c => c.ComicId == id && (string.IsNullOrEmpty(searchTerm)))
+            
+            var chapterQuery = _context.Chapters
+                .Where(c => c.ComicId == id);
+
+            
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                chapterQuery = chapterQuery.Where(c => c.ChapterNumber.ToString().Contains(searchTerm));
+            }
+
+            
+            var totalChapters = await chapterQuery.CountAsync();
+
+        
+            var chapters = await chapterQuery
                 .OrderBy(c => c.ChapterNumber)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
 
+            
             var pagination = new Paginate(totalChapters, page, pageSize);
 
+           
             ViewData["ComicName"] = comic.ComicName;
             ViewData["ComicId"] = comic.ComicId;
 
+           
             var viewModel = new ComicDetailsViewModel
             {
                 Comic = comic,
@@ -104,6 +169,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
 
             return View(viewModel);
         }
+
 
 
         [HttpGet]
@@ -118,7 +184,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
 
             ViewBag.TeamId = teamId;
 
-            // Lấy tên nhóm dịch dựa trên teamId (nếu có)
             if (teamId != null)
             {
                 var team = await _context.TranslationTeams
@@ -139,7 +204,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddComic(ComicModel comics, int? teamId)
         {
-            // Kiểm tra trùng lặp ComicName trước
+            
             if (ModelState.IsValid)
             {
                 var existingComic = await _context.Comics
@@ -151,16 +216,15 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 }
             }
 
-            // Nếu ModelState vẫn không hợp lệ sau kiểm tra trùng tên hoặc do lỗi ban đầu (như thiếu tên, ảnh, thể loại,...)
+            
             if (!ModelState.IsValid)
             {
-                // Lấy lại danh sách thể loại
+                
                 var genres = await _context.Genres.ToListAsync();
                 comics.AvailableGenres = genres;
 
                 ViewBag.NationId = new SelectList(_context.Nations, "NationId", "NationName", comics.NationId);
 
-                // Gửi lại danh sách thành viên và nhóm dịch
                 if (teamId != null)
                 {
                     var team = await _context.TranslationTeams
@@ -181,7 +245,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 return View(comics);
             }
 
-            // Gán lại TeamId nếu chưa có
             comics.TeamId = comics.TeamId ?? teamId;
 
             // Xử lý ảnh
@@ -238,9 +301,9 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
         private string ComicSlug(string phrase)
         {
             string str = RemoveDiacritics(phrase).ToLower();
-            str = System.Text.RegularExpressions.Regex.Replace(str, @"[^a-z0-9\s-]", ""); // Bỏ ký tự đặc biệt
-            str = System.Text.RegularExpressions.Regex.Replace(str, @"\s+", " ").Trim();  // Rút gọn khoảng trắng
-            str = str.Replace(" ", "-"); // Dùng gạch ngang thay khoảng trắng
+            str = System.Text.RegularExpressions.Regex.Replace(str, @"[^a-z0-9\s-]", "");
+            str = System.Text.RegularExpressions.Regex.Replace(str, @"\s+", " ").Trim();
+            str = str.Replace(" ", "-");
             return str;
         }
 
@@ -253,7 +316,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             return new string(chars.ToArray()).Normalize(NormalizationForm.FormC);
         }
 
-        // Sửa Truyện
+        
         [HttpGet]
         public async Task<IActionResult> EditComic(int id)
         {
@@ -267,10 +330,10 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            // Lấy danh sách thể loại
+            
             ViewBag.AvailableGenres = await _context.Genres.ToListAsync();
 
-            // Lấy danh sách thể loại của truyện để check vào checkbox
+            
             ViewBag.SelectedGenreIds = existingComic.ComicGenres.Select(g => g.GenreId).ToList();
 
             ViewBag.TeamName = existingComic.TranslationTeam?.TeamName;
@@ -293,7 +356,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             {
                 try
                 {
-                    // Lấy dữ liệu cũ từ database
+                    
                     var existingComic = await _context.Comics
                         .Include(c => c.ComicGenres)
                         .FirstOrDefaultAsync(c => c.ComicId == id);
@@ -303,7 +366,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                         return NotFound();
                     }
 
-                    // Xử lý ảnh ComicImage
+                    
                     var files = HttpContext.Request.Form.Files;
                     var comicImageFile = files.FirstOrDefault(f => f.Name == "ComicImage");
 
@@ -312,37 +375,32 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                         var comicImageFileName = comicImageFile.FileName;
                         var comicImagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "media", "comic_image", comicImageFileName);
 
-                        // Kiểm tra nếu ảnh đã tồn tại
+                        
                         if (System.IO.File.Exists(comicImagePath))
                         {
                             ModelState.AddModelError("ComicImage", "Hình ảnh truyện đã tồn tại trên hệ thống.");
 
-                            // Lấy lại thông tin để hiển thị nếu lỗi
                             await PopulateEditViewData(comics);
                             return View(comics);
                         }
 
-                        // Lưu ảnh mới
+                        
                         using (var stream = new FileStream(comicImagePath, FileMode.Create))
                         {
                             await comicImageFile.CopyToAsync(stream);
                             comics.ComicImage = "media/comic_image/" + comicImageFileName;
                         }
                     }
+
                     else
                     {
-                        comics.ComicImage = existingComic.ComicImage; // Giữ nguyên ảnh cũ nếu không thay đổi
+                        comics.ComicImage = existingComic.ComicImage;
                     }
 
-                    // Giữ nguyên ngày tạo và TeamId
                     comics.CreatedDate = existingComic.CreatedDate;
-
-
                     comics.TeamId = existingComic.TeamId;
-
                     comics.Slug = ComicSlug(comics.ComicName);
 
-                    // Cập nhật lại thể loại: xóa cũ, thêm mới
                     _context.ComicGenres.RemoveRange(existingComic.ComicGenres);
                     if (comics.SelectedGenreIds != null && comics.SelectedGenreIds.Any())
                     {
@@ -356,7 +414,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                         }
                     }
 
-                    // Cập nhật các trường khác
                     existingComic.Slug = comics.Slug;
                     existingComic.ComicName = comics.ComicName;
                     existingComic.ComicAuthor = comics.ComicAuthor;
@@ -381,7 +438,6 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
                 }
             }
 
-            // Nếu ModelState không hợp lệ
             await PopulateEditViewData(comics);
             return View(comics);
         }

@@ -16,8 +16,9 @@
         <div class="mb-3">
             <label asp-for="IsFree" class="form-label fw-bold">Loại Frame</label>
             <select asp-for="IsFree" class="form-control">
-                <option value="true">Free</option>
-                <option value="false">Paid</option>
+                <option value="">--Chọn Loại Frame</option>
+                <option value="true">Miễn Phí</option>
+                <option value="false">Mất Phí</option>
             </select>
             <span asp-validation-for="IsFree" class="text-danger"></span>
         </div>

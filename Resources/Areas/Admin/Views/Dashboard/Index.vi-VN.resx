@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="Dashboard" xml:space="preserve">
+        <value>Dashboard</value>
+    </data>
+	<data name="Revenue" xml:space="preserve">
+        <value>Doanh Thu</value>
+    </data>
+	<data name="Coin" xml:space="preserve">
+        <value>xu</value>
+    </data>
+	<data name="NextDay" xml:space="preserve">
+        <value>từ trước đến nay</value>
+    </data>
+	<data name="AllComic" xml:space="preserve">
+        <value>Tổng số truyện</value>
+    </data>
+	<data name="AllChapter" xml:space="preserve">
+        <value>Tổng số chương</value>
+    </data>
+	<data name="StatisticalChart" xml:space="preserve">
+        <value>Biểu đồ thống kê</value>
+    </data>
+	<data name="RecentlyLoaded" xml:space="preserve">
+        <value>Nạp gần đây</value>
+    </data>
+	<data name="NewDay" xml:space="preserve">
+        <value>gần đây</value>
+    </data>
+	<data name="Analysis" xml:space="preserve">
+        <value>Phân Tích</value>
+    </data>
+	<data name="ChapterPurchaseAmount" xml:space="preserve">
+        <value>Lượng mua chương</value>
+    </data>
+	<data name="FramePurchaseAmount" xml:space="preserve">
+        <value>Lượng mua khung</value>
+    </data>
+	<data name="NewUser" xml:space="preserve">
+        <value>Người mới</value>
+    </data>
+	<data name="24h" xml:space="preserve">
+        <value>24 giờ qua</value>
+    </data>
+	<data name="AddTran" xml:space="preserve">
+        <value>Thêm Nhóm Dịch</value>
+    </data>
+</root>

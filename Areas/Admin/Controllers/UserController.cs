@@ -20,42 +20,39 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
         }
         public async Task<IActionResult> Index(string searchQuery, int page = 1)
         {
-            int pageSize = 4;  // Number of items per page
+            int pageSize = 6;
+
             var usersQuery = _context.Users
                                      .Include(u => u.Role)
                                      .AsQueryable();
 
-            // Apply search filter if there's a query
             if (!string.IsNullOrEmpty(searchQuery))
             {
-                // Ensure that the Contains method is applied correctly
-                usersQuery = usersQuery.Where(u => EF.Functions.Like(u.UserName, $"%{searchQuery}%") || u.UserId.ToString().Contains(searchQuery));
+                usersQuery = usersQuery.Where(u =>
+                    EF.Functions.Like(u.UserName, $"%{searchQuery}%") ||
+                    u.UserId.ToString().Contains(searchQuery));
             }
 
-            // Get the total count of users after applying the search filter
             int totalUsers = await usersQuery.CountAsync();
 
-            // Paginate the users
             var users = await usersQuery
-                .OrderByDescending(u => u.UserId)  // Or any other field you'd like to order by
+                .OrderByDescending(u => u.UserId)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
 
-            // Calculate total pages
-            int totalPages = (int)Math.Ceiling(totalUsers / (double)pageSize);
+            var paginate = new Paginate(totalUsers, page, pageSize);
 
-            // Create a ViewModel to pass data to the view
             var viewModel = new UserViewModel
             {
                 Users = users,
-                TotalPages = totalPages,
-                CurrentPage = page,
+                Pagination = paginate,
                 SearchQuery = searchQuery
             };
 
             return View(viewModel);
         }
+
 
         [HttpGet]
         public async Task<IActionResult> SearchUsers(string term)
@@ -68,7 +65,7 @@ namespace K21CNT2_NguyenHaiDang_2110900067_DATN.Areas.Admin.Controllers
             var users = await _context.Users
                 .Where(u => EF.Functions.Like(u.UserName, $"%{term}%") || u.UserId.ToString().Contains(term))
                 .Select(u => new { id = u.UserId, name = u.UserName })
-                .Take(10) // Limit to 10 results
+                .Take(10)
                 .ToListAsync();
 
             return Json(users);

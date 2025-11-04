@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<data name="EditUser" xml:space="preserve">
+        <value>编辑用户</value>
+    </data>
+	<data name="UserName" xml:space="preserve">
+    <value>用户名</value>
+	</data>
+	<data name="Email" xml:space="preserve">
+		<value>Email</value>
+	</data>
+	<data name="Password" xml:space="preserve">
+		<value>密码</value>
+	</data>
+	<data name="Role" xml:space="preserve">
+		<value>角色</value>
+	</data>
+	<data name="UserImage" xml:space="preserve">
+		<value>用户照片</value>
+	</data>
+	<data name="CoverImage" xml:space="preserve">
+		<value>封面照片</value>
+	</data>
+	<data name="Coin" xml:space="preserve">
+        <value>硬币</value>
+    </data>
+	<data name="Points" xml:space="preserve">
+        <value>分数</value>
+    </data>
+	<data name="Day" xml:space="preserve">
+        <value>创建日期</value>
+    </data>
+	<data name="Edit" xml:space="preserve">
+        <value>编辑</value>
+    </data>
+	<data name="Back" xml:space="preserve">
+        <value>返回</value>
+    </data>
+</root>
